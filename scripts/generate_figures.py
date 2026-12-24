@@ -5,6 +5,10 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+
+# Deterministic SVG output: stable element IDs across runs (matplotlib >= 3.x)
+matplotlib.rcParams['svg.hashsalt'] = 'paper-III-vacuum-vessel-mechanics'
+SVG_METADATA = {'Date': None, 'Creator': None}
 import matplotlib.patches as mpatches
 import numpy as np
 
@@ -103,6 +107,6 @@ fig.suptitle('Paper III: Vacuum Vessel Inconel 718 Shear Key Pin Structural Rese
              fontsize=12.5, fontweight='bold', y=1.02)
 plt.tight_layout()
 fig.savefig(os.path.join(FIG_DIR, 'figure1_300dpi.png'), dpi=300)
-fig.savefig(os.path.join(FIG_DIR, 'figure1_vector.svg'))
+fig.savefig(os.path.join(FIG_DIR, 'figure1_vector.svg'), metadata=SVG_METADATA)
 plt.close(fig)
 print("Paper III OK")

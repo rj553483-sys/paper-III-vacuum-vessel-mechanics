@@ -1,5 +1,11 @@
 # Changelog
 
+## Deterministic SVG Output — 2026-12-24 (Final Compliance Cleanup)
+
+- **`scripts/generate_figures.py`**: set `matplotlib.rcParams['svg.hashsalt'] = 'paper-III-vacuum-vessel-mechanics'` so Matplotlib's internal SVG element IDs are stable across runs, and passed `metadata={"Date": None, "Creator": None}` to every `.svg` `savefig(...)` call so the generation timestamp and Matplotlib creator string are omitted.
+- Regenerated the 1 committed `figures/*_vector.svg` file(s). Two consecutive runs produce byte-identical SVGs (identical SHA-256). Compared with the previous committed SVGs, the drawing content is unchanged after normalizing the Matplotlib timestamp/creator metadata and internal element IDs.
+- No solver, physics, or numerical result was changed.
+
 ## Figure-Source Decoupling — 2026-12-24
 
 ### Changed
