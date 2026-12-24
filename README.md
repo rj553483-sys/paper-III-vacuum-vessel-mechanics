@@ -8,7 +8,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610736.svg)](https://doi.org/10.5281/zenodo.25610736) | Concept DOI: [`10.5281/zenodo.25610735`](https://doi.org/10.5281/zenodo.25610735)
 
 **Author:** Jacob J. Rasmussen (ORCID: `0009-0009-7084-6523`)
-**Affiliation:** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
+**Affiliation:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA
 
 > [!NOTE]
 > **Scope & Status:** Tier 2 — 2D Thin-Shell & SDOF Transient Structural Screening Module (Paper III). **Validity boundary:** First-principles electromagnetic halo-current load derivation ($p_{\mathrm{EM}}$ and $n=1$ lateral force $F_{\mathrm{lat}}$), Timoshenko clamped thin-shell wall stresses, 18-sector shear-key pin stresses, and SDOF transient ODE integration (`scipy.integrate.solve_ivp`). It is **not** a 3D coupled eddy-current/structural FEM analysis and makes no claim of experimental validation.

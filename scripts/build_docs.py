@@ -231,7 +231,7 @@ def cover_letter_html(title, journal, repo, summary_bullets):
 <p><strong>Date:</strong> December 24, 2026<br/>
 <strong>To:</strong> Editorial Board, <em>{journal}</em><br/>
 <strong>From:</strong> Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523)<br/>
-Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA</p>
+Independent Researcher, Wisconsin, USA</p>
 <h2>Manuscript Submission</h2>
 <p>Dear Editor,</p>
 <p>Please find enclosed our original research manuscript titled <strong>&ldquo;{title}&rdquo;</strong> for consideration as a Regular Research Article in <em>{journal}</em> under the traditional subscription (no-fee) publishing model.</p>
@@ -266,7 +266,7 @@ p3_main = f"""
 <h1 class="paper-title">{t3}</h1>
 <div class="author-block">
   <span class="author-name">Jacob J. Rasmussen</span> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
-  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
+  Independent Researcher, Wisconsin, USA
 </div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
