@@ -9,3 +9,11 @@ version: "2.1.0"
 date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics"
+doi: "10.5281/zenodo.25610736"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25610736"
+    description: "Zenodo archive of version 3.0.0 (this version)"
+  - type: doi
+    value: "10.5281/zenodo.25610735"
+    description: "Zenodo concept DOI (all versions)"
