@@ -33,14 +33,19 @@ pip install -r requirements.txt
 pytest -v                             # 2/2 automated unit tests
 python3 src/solver.py                 # Regenerate DAF sweep CSV & JSON
 python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
+pip install weasyprint                # PDF build dependency
+python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliverables
 ```
 
 ## Artifact Inventory
 - `src/utils.py`, `src/solver.py` — Exact 3D anisotropic Tsai-Wu & SRR solver
+- `scripts/build_docs.py` — WeasyPrint builder for the `docs/*.pdf` deliverables
 - `scripts/generate_figures.py` — Publication figure generator
 - `tests/test_tsai_wu.py` — Automated static & resonant Tsai-Wu test suite
-- `figures/figure1_{300dpi.png,vector.svg}` — Publication-grade dual-panel figure
-- `docs/` — `Main_Manuscript.pdf`, `Supplementary_Information.pdf`, `Highlights.pdf`, `Cover_Letter.pdf`
+- `figures/figure1_vector.svg` — Publication-grade dual-panel vector figure (300-DPI PNG via `scripts/generate_figures.py`)
+- `docs/` — `Main_Manuscript.pdf`, `Supplementary_Information.pdf`, `Highlights.pdf`, `Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
+
+> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 
 ## Key References
 - Tsai & Wu (1971), *J. Compos. Mater.* 5(1), 58–80 — doi:10.1177/002199837100500106
