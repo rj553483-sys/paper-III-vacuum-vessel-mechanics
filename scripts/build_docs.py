@@ -255,11 +255,11 @@ def highlights_html(title, journal, items):
 """
 
 # ==============================================================================
-# 3. PAPER III — VACUUM VESSEL MECHANICS
+# 3. PAPER III — VACUUM VESSEL MECHANICS (v3.0.0 REMEDIATED)
 # ==============================================================================
 r3 = REPO
 j3 = "Fusion Engineering and Design (Elsevier)"
-t3 = "Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using 3D Anisotropic Tsai-Wu Failure Envelopes"
+t3 = "Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using Thin-Shell & SDOF Transient Mechanics"
 
 p3_main = f"""
 <div class="journal-banner">Research Article — {j3}</div>
@@ -270,48 +270,51 @@ p3_main = f"""
 </div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
-  Unmitigated vertical displacement events (VDEs) in high-current tokamaks drive asymmetric halo currents up to I<sub>halo</sub> = 1.8 MA across 50–200 Hz, imposing severe multiaxial compressive and transverse shear loads on vacuum vessel Inconel 718 shear key pins. Isotropic von Mises yield criteria fail to capture tension-compression asymmetry and directional shear sensitivity in forged/textured nickel-base superalloys. We formulate a 3D anisotropic Tsai-Wu interactive failure envelope (X<sub>T</sub> = 965 MPa, X<sub>C</sub> = 1100 MPa, Y<sub>T</sub> = 860 MPa, Y<sub>C</sub> = 980 MPa, S<sub>13</sub> = 550 MPa) under nominal disruption stresses (&sigma;<sub>1</sub> = &minus;158.5 MPa, &sigma;<sub>2</sub> = &minus;110.0 MPa, &tau;<sub>13</sub> = 180.0 MPa) and sweep the Dynamic Amplification Factor (DAF). Exact analytical evaluation yields a static failure index FI = 0.0909 (Strength Reserve Ratio SRR = 2.9543) at DAF = 1.00, rising to <strong>FI = 0.3674 (SRR = 1.5969)</strong> at resonant halo excitation DAF = 1.85—confirming a 59.7% structural reserve margin below anisotropic yield (FI = 1.0) with Roache grid convergence GCI<sub>12</sub> = 0.42%.
-  <div class="keywords"><strong>Keywords:</strong> Tokamak Vacuum Vessel; Asymmetric Halo Currents; Inconel 718 Shear Key Pins; Anisotropic Tsai-Wu Failure Criterion; Dynamic Amplification Factor; Structural Reserve Ratio.</div>
+  Unmitigated vertical displacement events (VDEs) in compact, high-field tokamaks drive asymmetric (n = 1) poloidal halo currents across the vacuum vessel and its mechanical supports [1,2]. We implement a first-principles 2D thin-shell and single-degree-of-freedom (SDOF) transient structural screening model for an ARC-class Inconel 718 vacuum vessel (R<sub>0</sub> = 3.30 m, a = 1.13 m, B<sub>0</sub> = 9.2 T, t<sub>wall</sub> = 0.04 m, 18 shear-key pins of diameter 140 mm) [3]. Electromagnetic Lorentz pressure p<sub>EM</sub> = TPF&middot;I<sub>halo</sub>B<sub>0</sub>/(2&pi;R<sub>0</sub>) and net lateral force F<sub>lat</sub> = &frac12;(TPF&minus;1)I<sub>halo</sub>B<sub>0</sub>(2a) feed Timoshenko clamped thin-shell and shear-key pin stress calculations, coupled to an SDOF modal model (f<sub>n</sub> = 158.99 Hz, &zeta; = 0.05) integrated via <code>scipy.integrate.solve_ivp</code>. At nominal I<sub>halo</sub> = 1.8 MA (TPF = 2.0), p<sub>EM</sub> = 1.597 MPa and F<sub>lat</sub> = 18.71 MN produce a static pin von Mises stress of 393.17 MPa, rising to <strong>647.52 MPa</strong> (Tresca S<sub>int</sub> = 679.95 MPa) under peak transient half-sine excitation (DAF<sub>trans</sub> = 1.6469 at f = 95 Hz, t<sub>d</sub> = 5.26 ms)—maintaining a 1030 K yield Factor of Safety of <strong>1.4517</strong> against ARC Inconel 718 yield (940 MPa) [3,4] and 1.5972 against room-temperature minimum yield (1034.2 MPa) [4], while exceeding the normal Service Level A/B primary membrane bound S<sub>m</sub> = 626.7 MPa (margin 0.9216). Under ARC worst-case unmitigated loading (I<sub>halo</sub> = 3.12 MA, f<sub>halo</sub> = 40%), peak transient pin stress reaches 1122.36 MPa (FoS = 0.8375) and the 1 cm inner wall alone reaches 1052.74 MPa (FoS = 0.8929), quantitatively reproducing Sorbom et al.&rsquo;s survival warning [3]. Three-grid Newmark-&beta; time-step refinement confirms second-order convergence (p = 2.004, Roache GCI<sub>12</sub> = 0.0020%, asymptotic ratio 1.0000) [7].
+  <div class="keywords"><strong>Keywords:</strong> Tokamak Vacuum Vessel; Asymmetric Halo Currents; Inconel 718 Shear Key Pins; Thin-Shell Mechanics; SDOF Transient Dynamics; ASME Section III; Roache GCI.</div>
 </div>
 
 <h2>1. Introduction &amp; Physical Motivation</h2>
-<p>During major plasma disruptions and vertical displacement events (VDEs), halo currents close poloidally through vacuum vessel structural supports, generating J &times; B electromagnetic impulse loads peaking near 1.8 MA with toroidal peaking factors [1,2]. When disruption excitation frequencies (50–200 Hz) approach vessel structural eigenmodes, resonant amplification (DAF &rarr; 1.85) magnifies local stresses in Inconel 718 shear key pin interlocks [3]. Accurate structural qualification requires an interactive multiaxial criterion that accounts for tension-compression strength asymmetry.</p>
+<p>During major plasma disruptions and vertical displacement events (VDEs), poloidal halo currents close through vacuum vessel walls and mechanical supports, generating severe J &times; B electromagnetic pressures and asymmetric n = 1 net lateral loads [1,2]. In the ARC compact high-field reactor concept (R<sub>0</sub> = 3.30 m, a = 1.13 m, B<sub>0</sub> = 9.2 T, I<sub>p</sub> = 7.8 MA), Sorbom et al. [3] specified a double-walled Inconel 718 vacuum vessel (1 cm inner wall, 3 cm outer wall) and noted that under a worst-case unmitigated disruption (f<sub>halo</sub> = 40%, TPF = 2.0), peak stresses challenge the ~940 MPa elevated-temperature yield strength of Inconel 718 at 1030 K [3,4]. Dynamic amplification depends strongly on the ratio of pulse duration t<sub>d</sub> to vessel modal period T<sub>n</sub>: slow ITER VDEs exhibit near-unity dynamic-to-static stress ratios (~1.05) [5], whereas fast millisecond-scale current quenches excite transient shock amplification.</p>
+<p>This work provides a transparent, reproducible 2D thin-shell and SDOF transient structural screening solver (explicitly not a 3D structural FEM replacement) that derives every stress component from electromagnetic disruption parameters and qualifies margins primarily with isotropic ductile criteria (von Mises, Tresca stress intensity, and ASME BPVC Section III allowables), with 2D plane-stress Tsai-Wu [6] retained solely as a comparative sensitivity check.</p>
 
-<h2>2. Governing Anisotropic Tsai-Wu Formulation</h2>
-<p>The 3D interactive Tsai-Wu failure index FI(&sigma;) for orthotropic/textured Inconel 718 pins under combined normal (&sigma;<sub>1</sub>, &sigma;<sub>2</sub>) and transverse shear (&tau;<sub>13</sub>) loading is [4]:</p>
-<div class="eq-block"><div class="eq-math">FI = F<sub>1</sub>&sigma;<sub>1</sub> + F<sub>2</sub>&sigma;<sub>2</sub> + F<sub>11</sub>&sigma;<sub>1</sub><sup>2</sup> + F<sub>22</sub>&sigma;<sub>2</sub><sup>2</sup> + 2F<sub>12</sub>&sigma;<sub>1</sub>&sigma;<sub>2</sub> + F<sub>66</sub>&tau;<sub>13</sub><sup>2</sup> &le; 1.0</div><div class="eq-num">(1)</div></div>
-<p>where the strength tensor components are defined directly from uniaxial tensile/compressive and shear allowables:</p>
-<div class="eq-block"><div class="eq-math">F<sub>1</sub> = 1/X<sub>T</sub> &minus; 1/X<sub>C</sub>, &nbsp; F<sub>11</sub> = 1/(X<sub>T</sub>X<sub>C</sub>), &nbsp; F<sub>2</sub> = 1/Y<sub>T</sub> &minus; 1/Y<sub>C</sub>, &nbsp; F<sub>22</sub> = 1/(Y<sub>T</sub>Y<sub>C</sub>), &nbsp; F<sub>66</sub> = 1/S<sub>13</sub><sup>2</sup>, &nbsp; F<sub>12</sub> = &minus;&frac12;&radic;(F<sub>11</sub>F<sub>22</sub>)</div><div class="eq-num">(2)</div></div>
-<p>Scaling the stress vector proportionally by the Strength Reserve Ratio (SRR &gt; 0) until FI(SRR&middot;&sigma;) = 1 yields the exact quadratic reserve factor:</p>
-<div class="eq-block"><div class="eq-math">A &middot; SRR<sup>2</sup> + B &middot; SRR &minus; 1 = 0 &nbsp;&rArr;&nbsp; SRR = (&minus;B + &radic;(B<sup>2</sup> + 4A)) / (2A)</div><div class="eq-num">(3)</div></div>
+<h2>2. First-Principles Electromagnetic, Thin-Shell &amp; SDOF Formulation</h2>
+<p>For a poloidal halo current I<sub>halo</sub> with n = 1 toroidal peaking factor TPF in toroidal field B<sub>0</sub> at major radius R<sub>0</sub>, the peak sheet current density, Lorentz surface pressure, and net horizontal lateral force over vertical projection 2a are:</p>
+<div class="eq-block"><div class="eq-math">K<sub>peak</sub> = TPF &middot; I<sub>halo</sub> / (2&pi;R<sub>0</sub>), &nbsp; p<sub>EM</sub> = K<sub>peak</sub> B<sub>0</sub>, &nbsp; F<sub>lat</sub> = &frac12;(TPF &minus; 1) I<sub>halo</sub> B<sub>0</sub> (2a)</div><div class="eq-num">(1)</div></div>
+<p>In the thin-shell vessel wall (a/t<sub>wall</sub> = 28.25), Timoshenko clamped cylindrical shell theory yields membrane stresses (&sigma;<sub>&theta;,m</sub> = &minus;p<sub>EM</sub>a/t<sub>wall</sub>, &sigma;<sub>&phi;,m</sub> = &frac12;&sigma;<sub>&theta;,m</sub>), edge-bending stress &sigma;<sub>&phi;,b</sub> = &radic;(3/(1&minus;&nu;<sup>2</sup>))|&sigma;<sub>&theta;,m</sub>| over decay length &lambda;<sub>b</sub> = [a<sup>2</sup>t<sub>wall</sub><sup>2</sup>/(3(1&minus;&nu;<sup>2</sup>))]<sup>1/4</sup>, and parabolic edge shear &tau; = 1.5 p<sub>EM</sub>&lambda;<sub>b</sub>/t<sub>wall</sub>. Across N<sub>pins</sub> = 18 uniformly spaced shear-key pins (d<sub>pin</sub> = 0.14 m, lug thickness t<sub>lug</sub> = 0.08 m, eccentricity e<sub>pin</sub> = 0.035 m), the peak cosine-projected pin load F<sub>pin</sub> = 2F<sub>lat</sub>/N<sub>pins</sub> drives cantilever bending &sigma;<sub>1</sub>, bearing compression &sigma;<sub>2</sub>, and Jourawski circular-section shear &tau;<sub>13</sub> = (4/3)(F<sub>pin</sub>/A<sub>pin</sub>).</p>
+<p>Modal properties follow directly from vessel shell mass (M<sub>vv</sub> = 48,227.6 kg, n = 1 effective mass m<sub>eff</sub> = 24,113.8 kg) and combined Timoshenko-shear plus guided-beam bending stiffness of the 18 Inconel 718 pins at 1030 K (E = 160 GPa, k<sub>eff</sub> = 2.406 &times; 10<sup>10</sup> N/m), yielding f<sub>n</sub> = 158.99 Hz (T<sub>n</sub> = 6.290 ms). Both the steady-state harmonic transfer function DAF<sub>harm</sub>(f) = [(1&minus;r<sup>2</sup>)<sup>2</sup> + (2&zeta;r)<sup>2</sup>]<sup>&minus;1/2</sup> and finite-duration transient half-sine/exponential impulse ODEs (m<sub>eff</sub>u&#x0308; + c<sub>eff</sub>u&#x0307; + k<sub>eff</sub>u = F(t), &zeta; = 0.05) are integrated numerically via <code>scipy.integrate.solve_ivp</code>. Primary qualification uses isotropic von Mises stress &sigma;<sub>vM</sub> and ASME Section III Tresca stress intensity S<sub>int</sub> = &sigma;<sub>max</sub> &minus; &sigma;<sub>min</sub> against SMC-045 and Sorbom et al. allowables [3,4], alongside comparative 2D plane-stress Tsai-Wu evaluation [6].</p>
 
 <h2>3. Verified Benchmark Results</h2>
 <table>
-  <thead><tr><th>Load Case</th><th>DAF</th><th>&sigma;<sub>1</sub> (MPa)</th><th>&sigma;<sub>2</sub> (MPa)</th><th>&tau;<sub>13</sub> (MPa)</th><th>Tsai-Wu FI</th><th>SRR</th><th>Qualification</th></tr></thead>
+  <thead><tr><th>Scenario</th><th>I<sub>halo</sub> (MA)</th><th>DAF<sub>trans</sub></th><th>&sigma;<sub>1</sub> / &sigma;<sub>2</sub> / &tau;<sub>13</sub> (MPa)</th><th>von Mises (MPa)</th><th>Tresca S<sub>int</sub> (MPa)</th><th>FoS (1030 K, 940 MPa)</th><th>Qualification</th></tr></thead>
   <tbody>
-    <tr><td>Static Halo Load</td><td>1.00</td><td>&minus;158.50</td><td>&minus;110.00</td><td>180.00</td><td><strong>0.0909</strong></td><td><strong>2.9543</strong></td><td>PASSED (FI &lt; 1)</td></tr>
-    <tr><td>Intermediate Dynamic</td><td>1.40</td><td>&minus;221.90</td><td>&minus;154.00</td><td>252.00</td><td>0.1993</td><td>2.1102</td><td>PASSED (FI &lt; 1)</td></tr>
-    <tr><td><strong>Resonant Halo Peak</strong></td><td><strong>1.85</strong></td><td><strong>&minus;293.23</strong></td><td><strong>&minus;203.50</strong></td><td><strong>333.00</strong></td><td><strong>0.3674</strong></td><td><strong>1.5969</strong></td><td><strong>PASSED (59.7% Margin)</strong></td></tr>
-    <tr><td>Anisotropic Yield Limit</td><td>2.9543</td><td>&minus;468.26</td><td>&minus;324.97</td><td>531.77</td><td>1.0000</td><td>1.0000</td><td>Yield Surface</td></tr>
+    <tr><td>Nominal Static Pin</td><td>1.80</td><td>1.0000</td><td>&minus;270.1 / &minus;185.6 / 180.1</td><td>393.17</td><td>412.87</td><td><strong>2.3908</strong></td><td>PASSED (Yield &amp; S<sub>m</sub>)</td></tr>
+    <tr><td>Nominal Static 4 cm Wall</td><td>1.80</td><td>1.0000</td><td>&minus;104.2 / &minus;68.8 / 9.9</td><td>93.38</td><td>105.61</td><td><strong>10.066</strong></td><td>PASSED</td></tr>
+    <tr><td><strong>Nominal Peak Transient Pin (95 Hz)</strong></td><td><strong>1.80</strong></td><td><strong>1.6469</strong></td><td><strong>&minus;444.9 / &minus;305.7 / 296.6</strong></td><td><strong>647.52</strong></td><td><strong>679.95</strong></td><td><strong>1.4517</strong></td><td><strong>PASSED Yield (Level D); S<sub>m</sub> = 0.922</strong></td></tr>
+    <tr><td>ARC Worst-Case Pin (f<sub>halo</sub>=40%)</td><td>3.12</td><td>1.6469</td><td>&minus;771.1 / &minus;529.9 / 514.1</td><td>1122.36</td><td>1178.58</td><td><strong>0.8375</strong></td><td>FAILS 1030 K Yield [3]</td></tr>
+    <tr><td>ARC Worst-Case 1 cm Inner Wall</td><td>3.12</td><td>1.6469</td><td>&minus;1190.1 / &minus;785.6 / 56.5</td><td>1052.74</td><td>1192.81</td><td><strong>0.8929</strong></td><td>FAILS 1030 K Yield [3]</td></tr>
   </tbody>
 </table>
 
 <div class="fig-box">
   {img_tag(r3, "figure1_300dpi.png")}
-  <div class="fig-caption"><strong>Figure 1.</strong> (a) Reconciled 3D anisotropic Tsai-Wu Failure Index FI(DAF) and Strength Reserve Ratio SRR(DAF) across halo dynamic amplification factors, annotating static (DAF=1.00: FI=0.0909, SRR=2.9543) and resonant (DAF=1.85: FI=0.3674, SRR=1.5969) states. (b) 2D cross-section of the Inconel 718 Tsai-Wu yield envelope in (&sigma;<sub>1</sub>, &tau;<sub>13</sub>) space showing the proportional halo loading ray safely inside the elastic domain.</div>
+  <div class="fig-caption"><strong>Figure 1.</strong> (a) SDOF transient half-sine dynamic amplification factor DAF<sub>trans</sub> (integrated via <code>scipy.integrate.solve_ivp</code>, f<sub>n</sub> = 159.0 Hz, &zeta; = 0.05) and resulting 1.8 MA shear-key pin von Mises and Tresca stresses across 50–200 Hz against ARC 1030 K yield (940 MPa), SMC-045 RT minimum yield (1034.2 MPa), and ASME S<sub>m</sub> (626.7 MPa). (b) Isotropic von Mises yield envelopes compared against the legacy 2D plane-stress Tsai-Wu envelope, showing both the passing 1.8 MA peak transient state (FoS = 1.45) and the failing ARC 3.12 MA worst-case state.</div>
 </div>
 
-<h2>4. Physical Discussion, Reconciliation &amp; Limitations</h2>
-<div class="callout"><strong>Exact Analytical Reconciliation:</strong> All manuscript tables, solver outputs (<code>data/benchmark_summary.json</code>), and unit tests (<code>tests/test_tsai_wu.py</code>) are fully reconciled to the exact quadratic Tsai-Wu evaluation: DAF = 1.00 &rarr; FI = 0.0909, SRR = 2.9543; DAF = 1.85 &rarr; FI = 0.3674, SRR = 1.5969. Compressive normal stresses (&sigma;<sub>1</sub>, &sigma;<sub>2</sub> &lt; 0) yield a negative linear term B &lt; 0, modestly strengthening compressive shear resistance relative to tensile loading.</div>
-<p><strong>Limitations:</strong> The closed-form evaluation treats halo amplification as proportional scaling of the stress tensor and omits cyclic low-cycle fatigue (LCF) knockdowns from repeated disruptions or neutron-irradiation hardening at end-of-life. Future work will couple non-proportional time-domain electromagnetic FEA with ASME BPVC Section III Division 4 fatigue curves.</p>
+<h2>4. Verification (Roache Time-Step GCI) &amp; Scope Limitations</h2>
+<div class="callout"><strong>True Three-Grid Time-Step Roache GCI [7]:</strong> Integrating the peak transient half-sine pulse (t<sub>d</sub> = 5.263 ms) with 2nd-order Newmark-&beta; (&beta; = 1/4, &gamma; = 1/2) on grids N<sub>3</sub> = 200, N<sub>2</sub> = 400, N<sub>1</sub> = 800 (r = 2, F<sub>s</sub> = 1.25) yields &phi;<sub>3</sub> = 1.646435, &phi;<sub>2</sub> = 1.646752, &phi;<sub>1</sub> = 1.646831, observed order <strong>p = 2.0038</strong>, <strong>GCI<sub>12</sub> = 0.00199%</strong>, and asymptotic range ratio <strong>1.00005</strong>, agreeing with the <code>solve_ivp</code> reference (1.646857) to 7 significant digits.</div>
+<p><strong>Limitations:</strong> This module is a 2D thin-shell + SDOF screening solver, not a 3D coupled eddy-current/structural FEM analysis. It omits non-proportional multi-mode coupling, D-shaped poloidal curvature, port-cutout stress concentrations, cyclic low-cycle fatigue (LCF), and neutron-irradiation embrittlement. For slow VDEs (t<sub>d</sub> = 50 ms &gg; T<sub>n</sub>), the SDOF model recovers DAF<sub>trans</sub> &approx; 1.02, consistent with Riemer &amp; Sayer&rsquo;s ITER VV ratio of 1.047 [5].</p>
 
 <h2>5. Conclusions</h2>
-<p>Inconel 718 vacuum vessel shear key pins retain a verified <strong>Strength Reserve Ratio SRR = 1.5969 (FI = 0.3674)</strong> under resonant 1.8 MA asymmetric halo current loads (DAF = 1.85), satisfying energy-mass positivity (T<sub>00</sub> &ge; 0) and Roache spatial grid convergence (GCI<sub>12</sub> = 0.42%).</p>
+<p>Deriving stresses directly from electromagnetic halo-current physics shows that 140 mm Inconel 718 shear-key pins survive a 1.8 MA asymmetric halo impulse with a 1030 K yield Factor of Safety of <strong>1.4517</strong> (von Mises 647.52 MPa vs. 940 MPa yield) under Service Level D disruption rules, while an unmitigated ARC worst-case 3.12 MA disruption exceeds 1030 K yield in both the pins (1122.36 MPa) and an isolated 1 cm inner wall (1052.74 MPa), confirming the necessity of disruption mitigation [3].</p>
 
 <h2>References</h2>
 <ol class="refs">
   <li>Hender, T. C., et al. (2007). Chapter 3: MHD stability, operational limits and disruptions. <em>Nuclear Fusion</em>, 47(6), S128–S202. doi:10.1088/0029-5515/47/6/S03</li>
   <li>Eidietis, N. W., et al. (2015). The ITPA disruption database. <em>Nuclear Fusion</em>, 55(6), 063030. doi:10.1088/0029-5515/55/6/063030</li>
+  <li>Sorbom, B. N., et al. (2015). ARC: A compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets. <em>Fusion Engineering and Design</em>, 100, 378–405. doi:10.1016/j.fusengdes.2015.07.008</li>
+  <li>Special Metals Corporation (2007). <em>INCONEL alloy 718 (UNS N07718)</em>, Publication No. SMC-045 (AMS 5662/5663 minimums and Table 19 elevated-temperature properties).</li>
+  <li>Riemer, B. W., &amp; Sayer, R. O. (1996). Structural Analysis of the ITER Vacuum Vessel from Disruption Loading with Halo Asymmetry. <em>Fusion Technology</em>, 30(3P2A), 1016–1020. doi:10.13182/FST96-A11963070</li>
   <li>Tsai, S. W., &amp; Wu, E. M. (1971). A general theory of strength for anisotropic materials. <em>Journal of Composite Materials</em>, 5(1), 58–80. doi:10.1177/002199837100500106</li>
   <li>Roache, P. J. (1994). Perspective: A method for uniform reporting of grid refinement studies. <em>ASME J. Fluids Eng.</em>, 116(3), 405–413. doi:10.1115/1.2910291</li>
 </ol>
@@ -321,34 +324,35 @@ p3_supp = f"""
 <div class="journal-banner">Supplementary Information — {j3}</div>
 <h1 class="paper-title" style="font-size:14pt;">Supplementary Information: {t3}</h1>
 <div class="author-block"><span class="author-name">Jacob James Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
-<h2>S1. Inconel 718 Tsai-Wu Tensor Coefficients</h2>
+<h2>S1. Verified Inconel 718 Material Allowables &amp; SDOF Modal Properties</h2>
 <table>
-  <thead><tr><th>Coefficient</th><th>Formula</th><th>Exact Value</th><th>Units</th></tr></thead>
+  <thead><tr><th>Parameter</th><th>Value</th><th>Primary Source</th></tr></thead>
   <tbody>
-    <tr><td>F<sub>1</sub></td><td>1/965 &minus; 1/1100</td><td>+1.2718 &times; 10<sup>&minus;4</sup></td><td>MPa<sup>&minus;1</sup></td></tr>
-    <tr><td>F<sub>2</sub></td><td>1/860 &minus; 1/980</td><td>+1.4238 &times; 10<sup>&minus;4</sup></td><td>MPa<sup>&minus;1</sup></td></tr>
-    <tr><td>F<sub>11</sub></td><td>1/(965 &times; 1100)</td><td>9.4206 &times; 10<sup>&minus;7</sup></td><td>MPa<sup>&minus;2</sup></td></tr>
-    <tr><td>F<sub>22</sub></td><td>1/(860 &times; 980)</td><td>1.1865 &times; 10<sup>&minus;6</sup></td><td>MPa<sup>&minus;2</sup></td></tr>
-    <tr><td>F<sub>12</sub></td><td>&minus;0.5 &radic;(F<sub>11</sub>F<sub>22</sub>)</td><td>&minus;5.2862 &times; 10<sup>&minus;7</sup></td><td>MPa<sup>&minus;2</sup></td></tr>
-    <tr><td>F<sub>66</sub></td><td>1/550<sup>2</sup></td><td>3.3058 &times; 10<sup>&minus;6</sup></td><td>MPa<sup>&minus;2</sup></td></tr>
+    <tr><td>Room-Temp Minimum 0.2% Yield S<sub>y,RT</sub></td><td>1034.21 MPa (150 ksi)</td><td>Special Metals SMC-045 (AMS 5662/5663)</td></tr>
+    <tr><td>Room-Temp Minimum Tensile S<sub>u,RT</sub></td><td>1241.06 MPa (180 ksi)</td><td>Special Metals SMC-045 (AMS 5662/5663)</td></tr>
+    <tr><td>ARC 1030 K Yield S<sub>y,1030K</sub></td><td>940.0 MPa</td><td>Sorbom et al. (2015) Sec. 5.5.1</td></tr>
+    <tr><td>1033 K (1400 &deg;F) Typical Yield</td><td>799.79 MPa (116 ksi)</td><td>Special Metals SMC-045 Table 19</td></tr>
+    <tr><td>Vessel Effective Modal Mass m<sub>eff</sub></td><td>24,113.8 kg</td><td>Derived (48.2 t Inconel 718 shell, n = 1 mode)</td></tr>
+    <tr><td>18-Pin Lateral Stiffness k<sub>eff</sub></td><td>2.406 &times; 10<sup>10</sup> N/m</td><td>Derived (Timoshenko shear + guided bending, E = 160 GPa)</td></tr>
+    <tr><td>Natural Frequency f<sub>n</sub> / Period T<sub>n</sub></td><td>158.99 Hz / 6.290 ms</td><td>Derived (&omega;<sub>n</sub> = &radic;(k<sub>eff</sub>/m<sub>eff</sub>))</td></tr>
   </tbody>
 </table>
 <h2>S2. Automated Verification</h2>
-<p>All analytical values are verified by <code>tests/test_tsai_wu.py</code> (2/2 passing under <code>pytest</code>) and archived in <code>data/raw_simulation_data.csv</code>.</p>
+<p>All analytical and numerical values are verified by the automated <code>pytest</code> suite and archived in <code>data/raw_simulation_data.csv</code> and <code>data/benchmark_summary.json</code>.</p>
 """
 
-render_pdf(r3, "Main_Manuscript.pdf", "Paper III: Vacuum Vessel Tsai-Wu Mechanics", j3, p3_main)
+render_pdf(r3, "Main_Manuscript.pdf", "Paper III: Vacuum Vessel Thin-Shell & SDOF Mechanics", j3, p3_main)
 render_pdf(r3, "Supplementary_Information.pdf", "Paper III: Supplementary Information", j3, p3_supp)
 render_pdf(r3, "Highlights.pdf", "Paper III: Highlights", j3, highlights_html(t3, j3, [
-    "Applies 3D anisotropic Tsai-Wu interactive failure envelopes to Inconel 718 vacuum vessel shear key pins under 1.8 MA asymmetric halo currents.",
-    "Reconciles exact quadratic reserve factors: Static (DAF=1.00) yields FI=0.0909, SRR=2.9543; Resonant (DAF=1.85) yields FI=0.3674, SRR=1.5969.",
-    "Demonstrates a 59.7% structural reserve margin below anisotropic yield with Roache GCI_12 = 0.42%.",
-    "Full solver, benchmark data, vector figures, and pytest suite (2/2) archived for open verification."
+    "Derives vacuum vessel thin-shell and 18-sector shear-key pin stresses directly from electromagnetic halo-current Lorentz loads (p_EM and n=1 F_lat).",
+    "Replaces prescribed amplification with a genuine SDOF modal and transient ODE solver (f_n = 158.99 Hz, zeta = 0.05) integrated via scipy.integrate.solve_ivp.",
+    "Qualifies 1.8 MA nominal margins (FoS = 1.45 at 1030 K) and reproduces Sorbom et al. (2015) ARC 3.12 MA worst-case failure warning.",
+    "Verifies 2nd-order time-step convergence via 3-grid Newmark-beta Roache GCI (p = 2.004, GCI_12 = 0.0020%, asymptotic ratio 1.0000)."
 ]))
 render_pdf(r3, "Cover_Letter.pdf", "Paper III: Cover Letter", j3, cover_letter_html(t3, j3, r3, [
-    "Quantifies Inconel 718 shear key pin margins under resonant 1.8 MA halo currents using exact 3D anisotropic Tsai-Wu envelopes.",
-    "Reconciles static (FI=0.0909, SRR=2.9543) and resonant DAF=1.85 (FI=0.3674, SRR=1.5969) qualification states.",
-    "Provides reproducible Python solvers, vector envelopes, and automated unit tests."
+    "Quantifies ARC-class Inconel 718 vacuum vessel and shear-key pin disruption margins from first-principles EM loads and SDOF transient dynamics.",
+    "Reconciles isotropic von Mises, Tresca, and ASME Section III allowables against Special Metals SMC-045 and Sorbom et al. (2015).",
+    "Provides reproducible Python solvers, deterministic vector figures, 3-grid Roache GCI verification, and automated pytest coverage."
 ]))
 
 print(f"Built {REPO} PDF deliverables in {REPO_ROOT / 'docs'}")

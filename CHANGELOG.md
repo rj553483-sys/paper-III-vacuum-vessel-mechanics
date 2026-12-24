@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.0.0] — 2026-12-24 (First-Principles Physics & Verification Remediation)
+### Replaced Hard-Coded Inputs & Prescribed Models with First-Principles Mechanics
+- **EM Disruption Loads -> Thin-Shell & Pin Stresses (`src/solver.py`):** Replaced the hard-coded stress tuple `(-158.5, -110.0, 180.0) MPa` with Lorentz pressure `p_EM = TPF*I_halo*B0/(2*pi*R0)` and n=1 lateral force `F_lat = 0.5*(TPF-1)*I_halo*B0*(2*a)` driving Timoshenko clamped thin-shell vessel stresses and 18-sector shear-key pin bending, bearing, and Jourawski circular-section shear stresses.
+- **Genuine SDOF Modal & Transient ODE Solver (`src/solver.py`):** Replaced the prescribed Gaussian `DAF(f) = 1 + 0.85*exp(-((f-120)/25)^2)` with derived vessel mass (`m_eff = 24,113.8 kg`), 18-pin stiffness (`k_eff = 2.406e10 N/m`, `f_n = 158.99 Hz`), exact steady-state harmonic transfer function `DAF_harm(f)`, and `scipy.integrate.solve_ivp` transient half-sine and exponential disruption pulse integration (`zeta = 0.05`).
+- **True 3-Grid Time-Step Roache GCI (`src/solver.py`):** Removed fabricated `GCI_percent = 0.42` and `T00_positivity = PASSED` columns; implemented 3-grid Newmark-beta (`N = 200, 400, 800`) with cubic Hermite peak extraction (`p = 2.0038`, `GCI_12 = 0.00199%`, asymptotic range ratio `1.00005`).
+- **Primary Isotropic Ductile Qualification (`src/utils.py`):** Added literature-verified Inconel 718 properties (Special Metals SMC-045 RT min yield `1034.2 MPa`, Table 19 1033 K `799.8 MPa`; Sorbom et al. 2015 1030 K `940 MPa`), von Mises, Tresca stress intensity, and ASME BPVC Section III `S_m` / Level D margins; retained `INCONEL_718_PROPS` solely for `shared_physical_constants.json` v2.1.0 compatibility and comparative 2D Tsai-Wu sensitivity.
+- **ARC 3.12 MA Worst-Case Benchmark:** Quantitatively reproduced Sorbom et al. (2015) Sec. 5.5.1's survival warning (pin `1122.36 MPa`, 1 cm inner wall `1052.74 MPa` > `940 MPa` yield).
+- **Documentation & Citation Fixes:** Removed misleading "3D anisotropic" claim, removed stale `SRR = 3.0910` docstring typo, fixed `scripts/build_docs.py` citation numbering `[1]`–`[7]`, regenerated deterministic `figures/figure1_vector.svg`, and expanded `pytest` suite to 26/26 passing tests.
+
 ## Peer-Reviewed Benchmark Fixtures — 2026-12-24
 
 - Added `data/peer_benchmarks.json`: published reference values transcribed from primary sources with DOIs/URLs (Sorbom et al. 2015 ARC, doi:10.1016/j.fusengdes.2015.07.008; Riemer & Sayer 1996 ITER VV halo asymmetry, doi:10.13182/FST96-A11963070; Special Metals SMC-045 Inconel 718 bulletin; Brooks et al. 2023, doi:10.1080/15361055.2023.2215681; Martinez et al. 2014, doi:10.1016/j.fusengdes.2014.02.066; Cocilovo & Fresa 2020, doi:10.1016/j.fusengdes.2020.111684).

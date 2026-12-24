@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "repository": "rj553483-sys/paper-III-vacuum-vessel-mechanics",
   "purpose": "Verified published reference values for Paper III (Inconel 718 vacuum-vessel shear-key pins under asymmetric halo-current loads, Tsai-Wu screening). Every numeric value below was transcribed from the cited source. Nothing is fitted or invented; unit conversions (ksi to MPa) are labelled as such.",
   "fabrication_policy": "Values are copied from the cited source at the stated location. Manufacturer typical/minimum values are labelled. Where the repository disagrees with a published value, the disagreement is recorded, not reconciled.",
@@ -139,27 +139,20 @@
     }
   },
   "repository_values_under_audit": {
-    "inconel_718_tsai_wu_strengths_MPa": {
+    "remediation_version": "3.0.0",
+    "primary_material_model": "Isotropic Inconel 718 (SMC-045 RT min Sy=1034.2 MPa, Su=1241.1 MPa; Sorbom 2015 1030 K Sy=940 MPa; SMC-045 Table 19 1033 K Sy=799.8 MPa)",
+    "legacy_tsai_wu_strengths_MPa": {
       "X_T": 965,
       "X_C": 1100,
       "Y_T": 860,
       "Y_C": 980,
-      "S_13": 550
+      "S_13": 550,
+      "status": "Retained strictly for shared_physical_constants.json v2.1.0 compatibility and 2D comparative sensitivity; superseded by isotropic von Mises/Tresca/ASME criteria for primary qualification"
     },
-    "strengths_source_cited_in_repo": null,
-    "halo_current_peak_MA": 1.8,
-    "halo_current_source_cited_in_repo": "Hender et al. 2007 and Eidietis et al. 2015 are cited generally; no page/table ties 1.8 MA to an ARC-class device",
-    "nominal_stress_MPa": {
-      "sigma_1": -158.5,
-      "sigma_2": -110,
-      "tau_13": 180
-    },
-    "stress_derivation_in_repo": "none: stresses are hard-coded inputs, not computed from halo current, field, or pin geometry",
-    "resonant_DAF": 1.85,
-    "daf_model": "DAF(f) = 1 + 0.85*exp(-((f-120)/25)^2), a prescribed Gaussian; no modal analysis, mass, stiffness or damping is computed",
-    "hardcoded_outputs": [
-      "GCI_percent = 0.42 in every CSV row",
-      "T00_positivity = 'PASSED' in every CSV row"
-    ]
+    "halo_current_nominal_MA": 1.8,
+    "halo_current_arc_worst_case_MA": 3.12,
+    "stress_derivation_in_repo": "Derived from first-principles EM Lorentz pressure p_EM = TPF*I_halo*B0/(2*pi*R0) and n=1 lateral force F_lat = 0.5*(TPF-1)*I_halo*B0*(2*a) via Timoshenko clamped thin-shell and 18-sector shear-key pin mechanics",
+    "daf_model": "Genuine SDOF mass-stiffness-damping modal solver (f_n = 158.99 Hz, zeta = 0.05) with steady-state harmonic transfer function and scipy.integrate.solve_ivp transient half-sine/exponential pulse integration",
+    "verification_gci": "True 3-grid Newmark-beta time-step Roache GCI (N=200, 400, 800; p=2.004; GCI_12=0.0020%; asymptotic ratio=1.0000); hardcoded GCI_percent=0.42 and T00_positivity removed"
   }
 }

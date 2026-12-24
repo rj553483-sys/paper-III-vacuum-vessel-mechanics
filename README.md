@@ -1,8 +1,8 @@
-# Paper III — Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using 3D Anisotropic Tsai-Wu Failure Envelopes
+# Paper III — Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using Thin-Shell & SDOF Transient Mechanics
 
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-23%2F23%20passing-0f766e)
-![Material](https://img.shields.io/badge/Material-Inconel%20718%20Pins-0f172a)
+![Tests](https://img.shields.io/badge/pytest-26%2F26%20passing-0f766e)
+![Material](https://img.shields.io/badge/Material-Inconel%20718%20(UNS%20N07718)-0f172a)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics/actions/workflows/python-test.yml)
 
@@ -10,63 +10,59 @@
 **Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
 
 > [!NOTE]
-> **Scope & Status:** Tier 2 — Coupled 0D/1D Screening Module (Paper III, vacuum-vessel structural reserves). **Validity boundary:** Analytical 0D Tsai-Wu failure-envelope screening of Inconel 718 interlocks under halo-current loads. It is **not** a 3D structural FEM analysis and makes no claim of experimental validation.
+> **Scope & Status:** Tier 2 — 2D Thin-Shell & SDOF Transient Structural Screening Module (Paper III). **Validity boundary:** First-principles electromagnetic halo-current load derivation ($p_{\mathrm{EM}}$ and $n=1$ lateral force $F_{\mathrm{lat}}$), Timoshenko clamped thin-shell wall stresses, 18-sector shear-key pin stresses, and SDOF transient ODE integration (`scipy.integrate.solve_ivp`). It is **not** a 3D coupled eddy-current/structural FEM analysis and makes no claim of experimental validation.
 > **Licensing:** source code, tests and build scripts are released under the **MIT License** (`LICENSE`); manuscript prose, tables and figures are licensed under **CC BY 4.0** unless stated otherwise.
-> **Shared constants:** solver parameters are checked against `data/shared_physical_constants.json` (schema v2.1.0) by `src/constants_loader.py` and `tests/test_shared_constants.py`; the implemented ARC-class design point `a = 1.10 m` is recorded separately from the published ARC minor radius `a = 1.13 m` (Sorbom et al. 2015).
+> **Shared constants:** cross-repo parameters are checked against `data/shared_physical_constants.json` (schema v2.1.0) by `src/constants_loader.py` and `tests/test_shared_constants.py`.
+
 ---
 
-## Executive Summary
-This repository implements the exact 3D anisotropic Tsai-Wu interactive failure solver for tokamak vacuum vessel **Inconel 718 shear key pins** subjected to $1.8\text{ MA}$ asymmetric halo current impulses ($50$–$200\text{ Hz}$) (**Paper III**). Under resonant dynamic amplification ($\text{DAF} = 1.85$), the pins maintain a verified **Failure Index $FI = 0.3674 < 1.0$** and **Strength Reserve Ratio $\text{SRR} = 1.5969$** (59.7% structural reserve margin), with Roache $\text{GCI}_{12} = 0.42\%$.
-
-## Governing Equations
-$$FI = F_1\sigma_1 + F_2\sigma_2 + F_{11}\sigma_1^2 + F_{22}\sigma_2^2 + 2F_{12}\sigma_1\sigma_2 + F_{66}\tau_{13}^2 \le 1.0$$
-$$A\cdot\text{SRR}^2 + B\cdot\text{SRR} - 1 = 0 \implies \text{SRR} = \frac{-B + \sqrt{B^2 + 4A}}{2A}$$
+## Executive Summary (v3.0.0 First-Principles Remediation)
+This repository implements a first-principles **2D thin-shell + SDOF transient structural screening solver** for an ARC-class **Inconel 718** vacuum vessel ($R_0 = 3.30\text{ m}$, $a = 1.13\text{ m}$, $B_0 = 9.2\text{ T}$, $t_{\mathrm{wall}} = 0.04\text{ m}$, 18 shear-key pins of diameter $140\text{ mm}$) subjected to asymmetric ($n = 1$, $\mathrm{TPF} = 2.0$) halo currents:
+- **Electromagnetic loads:** $p_{\mathrm{EM}} = \mathrm{TPF}\cdot I_{\mathrm{halo}} B_0 / (2\pi R_0)$ and $F_{\mathrm{lat}} = \frac{1}{2}(\mathrm{TPF}-1) I_{\mathrm{halo}} B_0 (2a)$ feed Timoshenko clamped thin-shell and shear-key pin stress calculations directly (zero hard-coded stresses).
+- **SDOF modal & transient dynamics:** Vessel shell mass ($M_{\mathrm{vv}} = 48.2\text{ t}$, $m_{\mathrm{eff}} = 24.1\text{ t}$) and 18-pin Timoshenko-shear/bending stiffness ($k_{\mathrm{eff}} = 2.406\times 10^{10}\text{ N/m}$) yield $f_n = 158.99\text{ Hz}$ ($T_n = 6.290\text{ ms}$). Both steady-state harmonic $\mathrm{DAF}_{\mathrm{harm}}(f)$ and transient half-sine / exponential disruption pulses are solved via `scipy.integrate.solve_ivp` ($\zeta = 0.05$).
+- **Primary isotropic qualification (ASME BPVC Section III / Special Metals SMC-045 / Sorbom et al. 2015):**
+  - **1.8 MA nominal halo:** Peak transient half-sine $\mathrm{DAF}_{\mathrm{trans}} = 1.6469$ ($f = 95\text{ Hz}$, $t_d = 5.263\text{ ms}$) produces pin von Mises **647.52 MPa** (Tresca $S_{\mathrm{int}} = 679.95\text{ MPa}$): **PASSES** 1030 K yield (940 MPa, **FoS = 1.4517**), 1033 K SMC-045 Table 19 yield (799.8 MPa, **FoS = 1.2352**), RT minimum yield (1034.2 MPa, **FoS = 1.5972**), and RT ASME Level D (**margin = 1.2776**), while flagging that Service Level A/B normal primary membrane $S_m = 626.7\text{ MPa}$ is slightly exceeded (**margin = 0.9216**).
+  - **3.12 MA ARC worst-case ($f_{\mathrm{halo}} = 0.40$ of $7.8\text{ MA}$):** Peak transient pin von Mises reaches **1122.36 MPa** (**FoS = 0.8375**) and an isolated 1 cm inner wall reaches **1052.74 MPa** (**FoS = 0.8929**), quantitatively reproducing Sorbom et al. (2015) Sec. 5.5.1.
+- **True 3-grid time-step Roache GCI:** Newmark-$\beta$ ($\beta = 1/4, \gamma = 1/2$, $N = 200, 400, 800$) achieves observed order **$p = 2.0038$**, **$\mathrm{GCI}_{12} = 0.00199\%$**, and asymptotic range ratio **$1.00005$**.
 
 ## Verified Benchmark Table (`data/benchmark_summary.json`)
-| Load State | DAF | $\sigma_1$ (MPa) | $\sigma_2$ (MPa) | $\tau_{13}$ (MPa) | Tsai-Wu $FI$ | SRR | Status |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Static Halo Load | 1.00 | $-158.50$ | $-110.00$ | $180.00$ | **0.0909** | **2.9543** | PASSED |
-| **Resonant Halo Peak** | **1.85** | **$-293.23$** | **$-203.50$** | **$333.00$** | **0.3674** | **1.5969** | **PASSED** |
-| Anisotropic Yield Surface | 2.9543 | $-468.26$ | $-324.97$ | $531.77$ | 1.0000 | 1.0000 | Yield Limit |
+| Scenario | $I_{\mathrm{halo}}$ (MA) | $\mathrm{DAF}_{\mathrm{trans}}$ | $\sigma_1$ (MPa) | $\sigma_2$ (MPa) | $\tau_{13}$ (MPa) | von Mises (MPa) | Tresca $S_{\mathrm{int}}$ (MPa) | FoS (1030 K, 940 MPa) | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Static Pin (Nominal) | 1.80 | 1.0000 | $-270.13$ | $-185.64$ | $180.09$ | **393.17** | 412.87 | **2.3908** | PASSED |
+| Static 4 cm Wall | 1.80 | 1.0000 | $-104.23$ | $-68.81$ | $9.89$ | **93.38** | 105.61 | **10.066** | PASSED |
+| **Peak Transient Pin (95 Hz)** | **1.80** | **1.6469** | **$-444.88$** | **$-305.74$** | **$296.59$** | **647.52** | **679.95** | **1.4517** | **PASSED Yield (Level D)** |
+| ARC Worst-Case Pin ($f_{\mathrm{halo}}=0.40$) | 3.12 | 1.6469 | $-771.13$ | $-529.95$ | $514.09$ | **1122.36** | 1178.58 | **0.8375** | FAILS 1030 K Yield |
+| ARC Worst-Case 1 cm Inner Wall | 3.12 | 1.6469 | $-1190.13$ | $-785.61$ | $56.45$ | **1052.74** | 1192.81 | **0.8929** | FAILS 1030 K Yield |
 
 ## Publication Figures
-![Figure 1: Tsai-Wu Failure Index, SRR, and 3D Anisotropic Envelope](figures/figure1_vector.svg)
+![Figure 1: SDOF Transient Amplification, Pin Stress Margins, and Isotropic vs. 2D Tsai-Wu Envelopes](figures/figure1_vector.svg)
 
 ## Reproduction & Verification
 ```bash
 pip install -r requirements.txt
-pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
-python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
-python -m pytest -v                             # 23/23 automated unit tests
-python3 src/solver.py                 # Regenerate DAF sweep CSV & JSON
-python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
-pip install weasyprint                # PDF build dependency
-python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliverables
+pip install -e . --no-deps            # editable install of the src/ package (pyproject.toml)
+python -m src.constants_loader        # shared-constants schema v2.1.0 compliance report
+python -m pytest -v                   # 26/26 automated unit & peer-benchmark tests
+python3 src/solver.py                 # Regenerate sweep CSV & benchmark summary JSON
+python3 scripts/generate_figures.py   # Regenerate deterministic 300-DPI PNG & vector SVG
+pip install weasyprint                # Optional PDF build dependency
+python3 scripts/build_docs.py         # Rebuild docs/*.pdf deliverables
 ```
 
 ## Artifact Inventory
-- `data/shared_physical_constants.json` — Shared physical constants, unit conversions, and constitutive closures (schema v2.1.0), mirrored byte-identically across `fusion-cross-domain-simulation-suite`, `paper-I`–`paper-IV`, and `tokamak-fusion-architecture-001` (Pass 4, 2026-12-24).
-- `src/utils.py`, `src/solver.py` — Exact 3D anisotropic Tsai-Wu & SRR solver
-- `scripts/build_docs.py` — WeasyPrint builder for the `docs/*.pdf` deliverables
-- `scripts/generate_figures.py` — Publication figure generator
-- `tests/test_tsai_wu.py` — Automated static & resonant Tsai-Wu test suite
-- `data/peer_benchmarks.json`, `tests/test_peer_benchmarks.py` — Verified published reference values (Sorbom et al. 2015 ARC disruption assumptions and Inconel 718 yield; Riemer & Sayer 1996 ITER VV asymmetric-halo stresses; Special Metals SMC-045 Inconel 718 minimum/typical strengths; Brooks et al. 2023 COMPASS-U dynamic analysis; Martinez et al. 2014 ITER VV; Cocilovo & Fresa 2020) with audit tests comparing the solver against them, including documented discrepancies (unsourced anisotropic Inconel 718 strengths below the AMS room-temperature minimum yield, unsourced DAF = 1.85, hard-coded GCI/T00 labels, solver docstring static SRR typo).
-- `figures/figure1_vector.svg` — Publication-grade dual-panel vector figure (300-DPI PNG via `scripts/generate_figures.py`)
-- `docs/` — `Main_Manuscript.pdf`, `Supplementary_Information.pdf`, `Highlights.pdf`, `Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
+- `src/utils.py` — Literature-verified Inconel 718 properties (SMC-045, Sorbom 2015), isotropic von Mises / Tresca / ASME Section III margins, and comparative 2D plane-stress Tsai-Wu functions.
+- `src/solver.py` — First-principles EM halo load, Timoshenko thin-shell, 18-sector shear-key pin, SDOF modal & `solve_ivp` transient ODE solver, and 3-grid Newmark-$\beta$ Roache GCI study.
+- `data/raw_simulation_data.csv` — 31-point (50–200 Hz) physics-derived transient sweep (no hard-coded GCI or $T_{00}$ columns).
+- `data/benchmark_summary.json` — Verified v3.0.0 benchmark summary including 1.8 MA nominal, 3.12 MA ARC worst-case, and 3-grid Roache GCI.
+- `data/peer_benchmarks.json` — Verified peer-reviewed reference values with DOIs/URLs (Sorbom 2015, Riemer & Sayer 1996, SMC-045, Brooks 2023, Martinez 2014, Cocilovo & Fresa 2020).
+- `figures/figure1_vector.svg` — Deterministic vector publication figure built exclusively by `scripts/generate_figures.py`.
+- `tests/` — 26 automated tests covering EM/shell/pin physics, SDOF ODEs, 3-grid Roache GCI, isotropic/ASME invariants, peer benchmarks, shared constants, and figure decoupling.
 
-> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
-
-- `pyproject.toml` — packaging metadata (setuptools, Python >= 3.10, CI baseline 3.12) enabling `pip install -e .`
-- `src/constants_loader.py`, `tests/test_shared_constants.py` — shared-constants schema and solver-parameter consistency checks
-- `.gitignore` — ignores caches, virtual environments, and locally generated `docs/*.pdf` and `figures/*_300dpi.png`
-
-## Key References
-- Tsai & Wu (1971), *J. Compos. Mater.* 5(1), 58–80 — doi:10.1177/002199837100500106
-- Hender et al. (2007), *Nucl. Fusion* 47(6), S128–S202 — doi:10.1088/0029-5515/47/6/S03
-- Eidietis et al. (2015), *Nucl. Fusion* 55(6), 063030 — doi:10.1088/0029-5515/55/6/063030
-- Roache (1994), *ASME J. Fluids Eng.* 116(3), 405–413 — doi:10.1115/1.2910291
-
-## Artifact Policy & Licensing
-- **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`). They are generated locally and deterministically from source with `python scripts/build_docs.py` and `python scripts/generate_figures.py`, and are distributed through the release archives.
-- **Licensing:** MIT for code (`LICENSE`); CC BY 4.0 for manuscript prose, tables and figures.
-- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). No Zenodo DOI has been minted yet.
+## References
+1. Hender, T. C., et al. (2007). *Nuclear Fusion*, 47(6), S128–S202. doi:10.1088/0029-5515/47/6/S03
+2. Eidietis, N. W., et al. (2015). *Nuclear Fusion*, 55(6), 063030. doi:10.1088/0029-5515/55/6/063030
+3. Sorbom, B. N., et al. (2015). *Fusion Engineering and Design*, 100, 378–405. doi:10.1016/j.fusengdes.2015.07.008
+4. Special Metals Corporation (2007). *INCONEL alloy 718 (UNS N07718)*, Pub. No. SMC-045.
+5. Riemer, B. W., & Sayer, R. O. (1996). *Fusion Technology*, 30(3P2A), 1016–1020. doi:10.13182/FST96-A11963070
+6. Tsai, S. W., & Wu, E. M. (1971). *Journal of Composite Materials*, 5(1), 58–80. doi:10.1177/002199837100500106
+7. Roache, P. J. (1994). *ASME J. Fluids Eng.*, 116(3), 405–413. doi:10.1115/1.2910291
