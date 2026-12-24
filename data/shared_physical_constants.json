@@ -1,0 +1,118 @@
+{
+  "schema_version": "v2.1.0",
+  "schema_name": "shared_physical_constants",
+  "issued": "2026-12-24",
+  "maintainer": "Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)",
+  "canonical_repository": "https://github.com/rj553483-sys/fusion-cross-domain-simulation-suite",
+  "mirrored_in": [
+    "paper-I-liquid-cps-hydrodynamics",
+    "paper-II-rebco-magnet-protection",
+    "paper-III-vacuum-vessel-mechanics",
+    "paper-IV-blanket-mhd-channel-flows",
+    "tokamak-fusion-architecture-001"
+  ],
+  "usage_note": "Canonical, versioned reference for physical constants, unit conversions, and constitutive closures shared by the fusion repositories. Solver modules currently define their own copies of these values; this file is the single reference against which those copies must be checked. Any change to a value requires a schema_version bump and an identical update in every mirrored repository.",
+  "si_constants": {
+    "vacuum_permeability_mu0": {
+      "value": 0.0000012566370614359173,
+      "unit": "H/m",
+      "expression": "4*pi*1e-7",
+      "note": "Conventional value used by the solvers (mu0 = 4*pi*1e-7)."
+    },
+    "vacuum_permittivity_eps0": {
+      "value": 8.8541878188e-12,
+      "unit": "F/m",
+      "source": "CODATA 2022"
+    },
+    "speed_of_light_c": {
+      "value": 299792458,
+      "unit": "m/s",
+      "note": "exact"
+    },
+    "elementary_charge_e": {
+      "value": 1.602176634e-19,
+      "unit": "C",
+      "note": "exact (SI 2019)"
+    },
+    "boltzmann_constant_kB": {
+      "value": 1.380649e-23,
+      "unit": "J/K",
+      "note": "exact (SI 2019)"
+    },
+    "standard_gravity_g0": {
+      "value": 9.80665,
+      "unit": "m/s^2",
+      "note": "exact"
+    }
+  },
+  "unit_conversions": {
+    "uohm_cm2_to_ohm_m2": {
+      "value": 1e-10,
+      "note": "1 uOhm.cm^2 = 1e-6 ohm * 1e-4 m^2"
+    },
+    "MPa_to_Pa": {
+      "value": 1000000
+    },
+    "MJ_to_J": {
+      "value": 1000000
+    },
+    "um_to_m": {
+      "value": 0.000001
+    },
+    "kelvin_from_celsius_offset": {
+      "value": 273.15
+    }
+  },
+  "pb17li_martelli_2019": {
+    "reference_temperature_K": 723.15,
+    "density_kg_m3": 9300,
+    "electrical_conductivity_S_m": 1000000,
+    "dynamic_viscosity_Pa_s": 0.00135,
+    "viscosity_correlation": {
+      "form": "mu(T) = A * exp(B / T)",
+      "A_Pa_s": 0.000187,
+      "B_K": 1430,
+      "valid_range_K": [
+        508,
+        900
+      ]
+    },
+    "hartmann_reference": {
+      "B0_T": 10,
+      "a_m": 0.1,
+      "Ha_at_723K": 27216.55
+    },
+    "source": "Martelli et al. (2019), Fusion Eng. Des. 138, 183-195, doi:10.1016/j.fusengdes.2018.11.028"
+  },
+  "rebco": {
+    "peak_coil_field_limit_T": 23,
+    "contact_resistivity_nominal_uohm_cm2": 15,
+    "contact_resistivity_nominal_ohm_m2": 1.5e-9,
+    "reversible_strain_window": [
+      -0.003,
+      0.0035
+    ],
+    "source": "Engineering peak-field limit ~23 T for REBCO TF coils as used in tokamak-fusion-architecture-001 and paper-II-rebco-magnet-protection"
+  },
+  "arc_reference_geometry": {
+    "implemented_design_point": {
+      "R0_m": 3.3,
+      "a_m": 1.1,
+      "B0_T": 9.2,
+      "kappa": 1.85,
+      "B_peak_T": 22.49,
+      "note": "Self-consistent ARC-class baseline used by tokamak-fusion-architecture-001 (B_peak = 22.49 T <= 23.0 T)."
+    },
+    "published_arc_minor_radius_a_m": 1.13,
+    "published_arc_source": "Sorbom et al. (2015), Fusion Eng. Des. 100, 378, doi:10.1016/j.fusengdes.2015.07.008",
+    "reconciliation_note": "The task brief listed a = 1.13 m (the published ARC value). The repository design point and reactor_design_point.csv use a = 1.10 m; the implemented value is recorded here unchanged so the shared file matches the verified solvers."
+  },
+  "structural_inconel_718_MPa": {
+    "X_T": 965,
+    "X_C": 1100,
+    "Y_T": 860,
+    "Y_C": 980,
+    "S_13": 550,
+    "used_by": "paper-III-vacuum-vessel-mechanics"
+  }
+}
