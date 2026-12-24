@@ -1,9 +1,10 @@
 # Paper III — Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using 3D Anisotropic Tsai-Wu Failure Envelopes
 
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-7%2F7%20passing-0f766e)
+![Tests](https://img.shields.io/badge/pytest-11%2F11%20passing-0f766e)
 ![Material](https://img.shields.io/badge/Material-Inconel%20718%20Pins-0f172a)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
+[![CI](https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics/actions/workflows/python-test.yml)
 
 **Author:** Jacob James Rasmussen (ORCID: `0009-0009-7084-6523`)
 **Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
@@ -36,7 +37,7 @@ $$A\cdot\text{SRR}^2 + B\cdot\text{SRR} - 1 = 0 \implies \text{SRR} = \frac{-B +
 pip install -r requirements.txt
 pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
 python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
-python -m pytest -v                             # 7/7 automated unit tests
+python -m pytest -v                             # 11/11 automated unit tests
 python3 src/solver.py                 # Regenerate DAF sweep CSV & JSON
 python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
 pip install weasyprint                # PDF build dependency

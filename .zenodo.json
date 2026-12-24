@@ -1,0 +1,21 @@
+{
+  "title": "paper-III-vacuum-vessel-mechanics: Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents",
+  "description": "<p>Screening-model solver, verification tests, data, and figures for vacuum vessel structural reserves under asymmetric halo currents using 3D anisotropic Tsai-Wu failure envelopes.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Rasmussen, Jacob James",
+      "affiliation": "Chippewa Valley Technical College (STEM Division)",
+      "orcid": "0009-0009-7084-6523"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "fusion energy",
+    "vacuum vessel",
+    "structural mechanics",
+    "halo currents",
+    "Tsai-Wu"
+  ],
+  "access_right": "open"
+}
