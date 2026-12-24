@@ -36,3 +36,5 @@ figures/*_300dpi.png
 
 # Opt-in legacy diagnostic plots from src/solver.py --write-figures (scratch only)
 scratch/
+
+!docs/Main_Manuscript.pdf
