@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paper-III-vacuum-vessel-mechanics"
-version = "2.1.0"
+version = "3.0.0"
 description = "Reproducible solver, verification tests, and publication artifacts for paper-III-vacuum-vessel-mechanics (Jacob James Rasmussen, ORCID 0009-0009-7084-6523)"
 readme = "README.md"
 requires-python = ">=3.10"
