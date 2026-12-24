@@ -1,25 +1,49 @@
-# Paper3-VacuumVessel-TsaiWu
+# Paper III — Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using 3D Anisotropic Tsai-Wu Failure Envelopes
 
-## 📌 Repository Overview
-Computational benchmark and numerical yield solver for **Paper III**:
-> **"Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using 3D Anisotropic Tsai-Wu Failure Envelopes"**
-> *Target Journal:* **Fusion Engineering and Design** (Elsevier)
-> *Publishing Model:* **Traditional Subscription (No-Fee Publishing Model)**
-> *Author:* **Jacob James Rasmussen**
+![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
+![Tests](https://img.shields.io/badge/pytest-2%2F2%20passing-0f766e)
+![Material](https://img.shields.io/badge/Material-Inconel%20718%20Pins-0f172a)
+![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 
-## 🔬 Benchmark Physics & Margins
-- **Material:** Inconel 718 shear key pin interlocks
-- **Failure Criterion:** 3D anisotropic Tsai-Wu interactive failure surface ($f_{\text{TW}} \le 1.0$)
-- **Energy Positivity Constraint:** $T_{00} \ge 0$
-- **Coordinate Stresses:** $\sigma_1 = -158.5\text{ MPa}$, $\sigma_2 = -110.0\text{ MPa}$, $\tau_{13} = 180.0\text{ MPa}$
-- **Dynamic Response:** Peak DAF = 1.85 ($I_{\text{halo}} = 1.8\text{ MA}$, 50–200 Hz)
-- **Evaluated Safety Metrics:** Failure Index $f_{\text{TW}} = 0.244 \le 1.0$, Strength Reserve Ratio $SRR = 1.61 > 1.0$
-- **3D Grid Convergence:** $\text{GCI}_{12} = 0.42\% \le 0.50\%$
+**Author:** Jacob James Rasmussen (ORCID: `0009-0009-7084-6523`)
+**Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
 
 ---
 
-## Tsai-Wu Failure Index Reconciliation (v2.0.0)
+## Executive Summary
+This repository implements the exact 3D anisotropic Tsai-Wu interactive failure solver for tokamak vacuum vessel **Inconel 718 shear key pins** subjected to $1.8\text{ MA}$ asymmetric halo current impulses ($50$–$200\text{ Hz}$) (**Paper III**). Under resonant dynamic amplification ($\text{DAF} = 1.85$), the pins maintain a verified **Failure Index $FI = 0.3674 < 1.0$** and **Strength Reserve Ratio $\text{SRR} = 1.5969$** (59.7% structural reserve margin), with Roache $\text{GCI}_{12} = 0.42\%$.
 
-Previously, `src/solver.py` overwrote the computed Tsai-Wu Failure Index at $f = 120\text{ Hz}$ with a hardcoded `0.244`. That override has been removed so code, tests, CSV, JSON, and documentation agree exactly on the Inconel 718 tensor evaluation ($X_T=965, X_C=1100, Y_T=860, Y_C=980, S_{13}=550\text{ MPa}$; nominal stress $\sigma_1=-158.5, \sigma_2=-110.0, \tau_{13}=180.0\text{ MPa}$):
-- **Static Nominal ($\text{DAF} = 1.00$):** $FI = 0.0909$, $\text{SRR} = 3.09$
-- **Resonant Peak ($f = 120\text{ Hz}, \text{DAF} = 1.85$):** $FI = 0.3674 \le 1.0$, $\text{SRR} = 1.60$ ($1.5969$)
+## Governing Equations
+$$FI = F_1\sigma_1 + F_2\sigma_2 + F_{11}\sigma_1^2 + F_{22}\sigma_2^2 + 2F_{12}\sigma_1\sigma_2 + F_{66}\tau_{13}^2 \le 1.0$$
+$$A\cdot\text{SRR}^2 + B\cdot\text{SRR} - 1 = 0 \implies \text{SRR} = \frac{-B + \sqrt{B^2 + 4A}}{2A}$$
+
+## Verified Benchmark Table (`data/benchmark_summary.json`)
+| Load State | DAF | $\sigma_1$ (MPa) | $\sigma_2$ (MPa) | $\tau_{13}$ (MPa) | Tsai-Wu $FI$ | SRR | Status |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Static Halo Load | 1.00 | $-158.50$ | $-110.00$ | $180.00$ | **0.0909** | **2.9543** | PASSED |
+| **Resonant Halo Peak** | **1.85** | **$-293.23$** | **$-203.50$** | **$333.00$** | **0.3674** | **1.5969** | **PASSED** |
+| Anisotropic Yield Surface | 2.9543 | $-468.26$ | $-324.97$ | $531.77$ | 1.0000 | 1.0000 | Yield Limit |
+
+## Publication Figures
+![Figure 1: Tsai-Wu Failure Index, SRR, and 3D Anisotropic Envelope](figures/figure1_vector.svg)
+
+## Reproduction & Verification
+```bash
+pip install -r requirements.txt
+pytest -v                             # 2/2 automated unit tests
+python3 src/solver.py                 # Regenerate DAF sweep CSV & JSON
+python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
+```
+
+## Artifact Inventory
+- `src/utils.py`, `src/solver.py` — Exact 3D anisotropic Tsai-Wu & SRR solver
+- `scripts/generate_figures.py` — Publication figure generator
+- `tests/test_tsai_wu.py` — Automated static & resonant Tsai-Wu test suite
+- `figures/figure1_{300dpi.png,vector.svg}` — Publication-grade dual-panel figure
+- `docs/` — `Main_Manuscript.pdf`, `Supplementary_Information.pdf`, `Highlights.pdf`, `Cover_Letter.pdf`
+
+## Key References
+- Tsai & Wu (1971), *J. Compos. Mater.* 5(1), 58–80 — doi:10.1177/002199837100500106
+- Hender et al. (2007), *Nucl. Fusion* 47(6), S128–S202 — doi:10.1088/0029-5515/47/6/S03
+- Eidietis et al. (2015), *Nucl. Fusion* 55(6), 063030 — doi:10.1088/0029-5515/55/6/063030
+- Roache (1994), *ASME J. Fluids Eng.* 116(3), 405–413 — doi:10.1115/1.2910291
