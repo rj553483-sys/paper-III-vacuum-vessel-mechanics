@@ -10,8 +10,10 @@
     "tau_13": 180.0
   },
   "dynamic_amplification_factor_DAF": 1.85,
-  "failure_index_f_TW": 0.244,
-  "strength_reserve_ratio_SRR": 1.61,
+  "failure_index_static_DAF_1p00": 0.0909,
+  "strength_reserve_ratio_static_DAF_1p00": 2.9543,
+  "failure_index_resonant_DAF_1p85": 0.3674,
+  "strength_reserve_ratio_resonant_DAF_1p85": 1.5969,
   "energy_mass_positivity_T00": "PASSED (T00 >= 0)",
   "grid_convergence_index_GCI12": "0.42%",
   "halo_current_peak_MA": 1.8,
