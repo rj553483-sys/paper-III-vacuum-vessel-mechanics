@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging / editable install artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Locally generated binary deliverables (rebuilt from source; distributed via release archives)
+#   PDFs:       python scripts/build_docs.py
+#   300-DPI PNG figures: python scripts/generate_figures.py
+docs/*.pdf
+figures/*_300dpi.png
+
+# Temporary simulation / waveform scratch files
+*.vcd
+*.fst
+*.log.tmp
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store

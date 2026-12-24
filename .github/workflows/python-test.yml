@@ -10,16 +10,24 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install dependencies
+      - name: Install pinned dependencies and package (editable src layout)
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Run verification and tests
+          pip install -e . --no-deps
+      - name: Validate shared physical constants schema (v2.1.0)
+        run: |
+          python -c "import json; d=json.load(open('data/shared_physical_constants.json')); assert d['schema_version']=='v2.1.0', d['schema_version']; print('shared_physical_constants schema', d['schema_version'], 'OK')"
+          python -m src.constants_loader
+      - name: Run solver verification
         run: |
           python src/solver.py
+      - name: Run test suite
+        run: |
           python -m pytest -v

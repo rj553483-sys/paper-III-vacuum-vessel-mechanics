@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-III-vacuum-vessel-mechanics"
+version = "2.1.0"
+description = "Reproducible solver, verification tests, and publication artifacts for paper-III-vacuum-vessel-mechanics (Jacob James Rasmussen, ORCID 0009-0009-7084-6523)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jacob James Rasmussen" }]
+dependencies = ["numpy>=1.24.0", "scipy>=1.10.0", "pandas>=2.0.0", "matplotlib>=3.7.0", "pytest>=7.0.0", "reportlab>=4.0.0"]
+
+[project.urls]
+Repository = "https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# CI baseline: Python 3.12 (see .github/workflows/python-test.yml)

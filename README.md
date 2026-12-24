@@ -1,13 +1,17 @@
 # Paper III — Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using 3D Anisotropic Tsai-Wu Failure Envelopes
 
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-2%2F2%20passing-0f766e)
+![Tests](https://img.shields.io/badge/pytest-7%2F7%20passing-0f766e)
 ![Material](https://img.shields.io/badge/Material-Inconel%20718%20Pins-0f172a)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 
 **Author:** Jacob James Rasmussen (ORCID: `0009-0009-7084-6523`)
 **Affiliation:** Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
 
+> [!NOTE]
+> **Scope & Status:** Tier 2 — Coupled 0D/1D Screening Module (Paper III, vacuum-vessel structural reserves). **Validity boundary:** Analytical 0D Tsai-Wu failure-envelope screening of Inconel 718 interlocks under halo-current loads. It is **not** a 3D structural FEM analysis and makes no claim of experimental validation.
+> **Licensing:** source code, tests and build scripts are released under the **MIT License** (`LICENSE`); manuscript prose, tables and figures are licensed under **CC BY 4.0** unless stated otherwise.
+> **Shared constants:** solver parameters are checked against `data/shared_physical_constants.json` (schema v2.1.0) by `src/constants_loader.py` and `tests/test_shared_constants.py`; the implemented ARC-class design point `a = 1.10 m` is recorded separately from the published ARC minor radius `a = 1.13 m` (Sorbom et al. 2015).
 ---
 
 ## Executive Summary
@@ -30,7 +34,9 @@ $$A\cdot\text{SRR}^2 + B\cdot\text{SRR} - 1 = 0 \implies \text{SRR} = \frac{-B +
 ## Reproduction & Verification
 ```bash
 pip install -r requirements.txt
-pytest -v                             # 2/2 automated unit tests
+pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
+python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
+python -m pytest -v                             # 7/7 automated unit tests
 python3 src/solver.py                 # Regenerate DAF sweep CSV & JSON
 python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
 pip install weasyprint                # PDF build dependency
@@ -48,8 +54,17 @@ python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliver
 
 > **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 
+- `pyproject.toml` — packaging metadata (setuptools, Python >= 3.10, CI baseline 3.12) enabling `pip install -e .`
+- `src/constants_loader.py`, `tests/test_shared_constants.py` — shared-constants schema and solver-parameter consistency checks
+- `.gitignore` — ignores caches, virtual environments, and locally generated `docs/*.pdf` and `figures/*_300dpi.png`
+
 ## Key References
 - Tsai & Wu (1971), *J. Compos. Mater.* 5(1), 58–80 — doi:10.1177/002199837100500106
 - Hender et al. (2007), *Nucl. Fusion* 47(6), S128–S202 — doi:10.1088/0029-5515/47/6/S03
 - Eidietis et al. (2015), *Nucl. Fusion* 55(6), 063030 — doi:10.1088/0029-5515/55/6/063030
 - Roache (1994), *ASME J. Fluids Eng.* 116(3), 405–413 — doi:10.1115/1.2910291
+
+## Artifact Policy & Licensing
+- **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`). They are generated locally and deterministically from source with `python scripts/build_docs.py` and `python scripts/generate_figures.py`, and are distributed through the release archives.
+- **Licensing:** MIT for code (`LICENSE`); CC BY 4.0 for manuscript prose, tables and figures.
+- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). No Zenodo DOI has been minted yet.
