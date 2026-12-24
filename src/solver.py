@@ -1,3 +1,12 @@
+"""Paper III vacuum-vessel shear-key Tsai-Wu solver: regenerates data/raw_simulation_data.csv and data/benchmark_summary.json.
+
+Figure policy: this solver does NOT write figures by default. The committed
+figures/*_vector.svg are produced solely by scripts/generate_figures.py (the single
+deterministic figure builder). Legacy solver-side diagnostic plots are written only
+with the explicit flag `--write-figures`, and then only to a scratch directory
+(default `scratch/solver_figures/`, git-ignored), never to figures/.
+"""
+import argparse
 import os
 import json
 import numpy as np
@@ -85,8 +94,33 @@ def generate_envelope_figures(png_path, svg_path):
     plt.close()
 
 
+
+def _resolve_figure_dir(write_figures, figure_dir, root_dir, parser):
+    """Return the scratch directory for opt-in legacy diagnostic plots, or None.
+
+    Committed figures/*_vector.svg are produced solely by scripts/generate_figures.py;
+    writing into the committed figures/ directory is refused.
+    """
+    if not write_figures:
+        if figure_dir is not None:
+            parser.error('--figure-dir requires --write-figures')
+        return None
+    committed = os.path.realpath(os.path.join(root_dir, 'figures'))
+    out = os.path.realpath(figure_dir or os.path.join(root_dir, 'scratch', 'solver_figures'))
+    if os.path.commonpath([out, committed]) == committed:
+        parser.error('refusing to write into committed figures/; use scripts/generate_figures.py')
+    return out
+
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description="Paper III Tsai-Wu solver (writes CSV/JSON data only by default).")
+    parser.add_argument('--write-figures', action='store_true',
+                        help='also write the legacy diagnostic envelope plot to a scratch directory (never figures/)')
+    parser.add_argument('--figure-dir', default=None,
+                        help='scratch directory for --write-figures (default: scratch/solver_figures)')
+    args = parser.parse_args()
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    fig_out = _resolve_figure_dir(args.write_figures, args.figure_dir, base, parser)
     df = run_halo_current_sweep()
     df.to_csv(os.path.join(base, 'data', 'raw_simulation_data.csv'), index=False)
 
@@ -114,8 +148,11 @@ if __name__ == '__main__':
     }
     with open(os.path.join(base, 'data', 'benchmark_summary.json'), 'w') as f:
         json.dump(summary, f, indent=2)
-    generate_envelope_figures(
-        os.path.join(base, 'figures', 'figure1_300dpi.png'),
-        os.path.join(base, 'figures', 'figure1_vector.svg'),
-    )
+    if fig_out is not None:
+        os.makedirs(fig_out, exist_ok=True)
+        generate_envelope_figures(
+            os.path.join(fig_out, 'figure1_300dpi.png'),
+            os.path.join(fig_out, 'figure1_vector.svg'),
+        )
+        print(f"Legacy diagnostic plot written to {fig_out} (committed figures: scripts/generate_figures.py).")
     print(f"Solver complete: static FI={fi_static}, resonant FI={fi_res}, resonant SRR={srr_res}")

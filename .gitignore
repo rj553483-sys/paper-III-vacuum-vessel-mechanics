@@ -33,3 +33,6 @@ figures/*_300dpi.png
 .vscode/
 .idea/
 .DS_Store
+
+# Opt-in legacy diagnostic plots from src/solver.py --write-figures (scratch only)
+scratch/
