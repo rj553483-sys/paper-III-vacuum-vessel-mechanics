@@ -28,7 +28,7 @@ CSS = """
     color: #64748b;
   }
   @bottom-left {
-    content: "Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)";
+    content: "Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523) | Release: December 24, 2026";
     font-family: 'DejaVu Sans', sans-serif;
     font-size: 7.5pt;
     color: #64748b;
@@ -228,10 +228,10 @@ def cover_letter_html(title, journal, repo, summary_bullets):
     bullets = "".join(f"<li>{b}</li>" for b in summary_bullets)
     return f"""
 <div class="journal-banner">Cover Letter — Submission to {journal}</div>
-<p><strong>Date:</strong> December 23, 2026<br/>
+<p><strong>Date:</strong> December 24, 2026<br/>
 <strong>To:</strong> Editorial Board, <em>{journal}</em><br/>
-<strong>From:</strong> Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)<br/>
-Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)</p>
+<strong>From:</strong> Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523)<br/>
+Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA</p>
 <h2>Manuscript Submission</h2>
 <p>Dear Editor,</p>
 <p>Please find enclosed our original research manuscript titled <strong>&ldquo;{title}&rdquo;</strong> for consideration as a Regular Research Article in <em>{journal}</em> under the traditional subscription (no-fee) publishing model.</p>
@@ -241,7 +241,7 @@ Independent Researcher, Shell Lake, WI 54871, USA; Incoming STEM Transfer Progra
 <p>All governing solvers, automated <code>pytest</code> verification suites, raw benchmark CSV/JSON datasets, and publication-grade figure generators are publicly archived in our companion repository (<code>github.com/rj553483-sys/{repo}</code>) under an open license. Every numerical value reported in the manuscript tables and figures is programmatically verified against the repository test suite.</p>
 <h3>Declarations</h3>
 <p>The author declares that this manuscript is original, has not been published previously, and is not under consideration elsewhere. No conflicts of interest exist. All physical constants and literature correlations have been audited against peer-reviewed primary sources with verified DOIs.</p>
-<p style="margin-top:16pt;">Sincerely,<br/><strong>Jacob James Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
+<p style="margin-top:16pt;">Sincerely,<br/><strong>Jacob J. Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
 """
 
 def highlights_html(title, journal, items):
@@ -249,7 +249,7 @@ def highlights_html(title, journal, items):
     return f"""
 <div class="journal-banner">Research Highlights — {journal}</div>
 <h1 class="paper-title" style="font-size:13.5pt;">{title}</h1>
-<div class="author-block"><span class="author-name">Jacob James Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><span class="author-name">Jacob J. Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
 <h2>Manuscript Highlights</h2>
 <ul>{lis}</ul>
 """
@@ -262,11 +262,11 @@ j3 = "Fusion Engineering and Design (Elsevier)"
 t3 = "Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using Thin-Shell & SDOF Transient Mechanics"
 
 p3_main = f"""
-<div class="journal-banner">Research Article — {j3}</div>
+<div class="journal-banner">Research Article — {j3} | December 24, 2026</div>
 <h1 class="paper-title">{t3}</h1>
 <div class="author-block">
-  <span class="author-name">Jacob James Rasmussen<sup>1,2</sup></span> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
-  <sup>1</sup>Independent Researcher, Shell Lake, WI 54871, USA &nbsp;&bull;&nbsp; <sup>2</sup>Incoming STEM Transfer Program Scholar, Chippewa Valley Technical College (CVTC)
+  <span class="author-name">Jacob J. Rasmussen</span> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
+  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
 </div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
@@ -323,7 +323,7 @@ p3_main = f"""
 p3_supp = f"""
 <div class="journal-banner">Supplementary Information — {j3}</div>
 <h1 class="paper-title" style="font-size:14pt;">Supplementary Information: {t3}</h1>
-<div class="author-block"><span class="author-name">Jacob James Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><span class="author-name">Jacob J. Rasmussen</span> (ORCID: 0009-0009-7084-6523)</div>
 <h2>S1. Verified Inconel 718 Material Allowables &amp; SDOF Modal Properties</h2>
 <table>
   <thead><tr><th>Parameter</th><th>Value</th><th>Primary Source</th></tr></thead>
