@@ -22,4 +22,4 @@ jobs:
       - name: Run verification and tests
         run: |
           python src/solver.py
-          pytest -v
+          python -m pytest -v
