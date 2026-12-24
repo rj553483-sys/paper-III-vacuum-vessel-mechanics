@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "rj553483-sys/paper-III-vacuum-vessel-mechanics",
+  "purpose": "Verified published reference values for Paper III (Inconel 718 vacuum-vessel shear-key pins under asymmetric halo-current loads, Tsai-Wu screening). Every numeric value below was transcribed from the cited source. Nothing is fitted or invented; unit conversions (ksi to MPa) are labelled as such.",
+  "fabrication_policy": "Values are copied from the cited source at the stated location. Manufacturer typical/minimum values are labelled. Where the repository disagrees with a published value, the disagreement is recorded, not reconciled.",
+  "unit_conversion": {
+    "ksi_to_MPa": 6.894757,
+    "note": "1 ksi = 6.894757 MPa; MPa values marked 'converted' are computed from the source's ksi values."
+  },
+  "references": {
+    "sorbom2015_arc": {
+      "citation": "B. N. Sorbom et al., ARC: A compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets, Fusion Eng. Des. 100 (2015) 378-405",
+      "doi": "10.1016/j.fusengdes.2015.07.008",
+      "open_access_version": "https://arxiv.org/abs/1409.3540",
+      "value_source_location": "arXiv:1409.3540v2 Sections 2 (replaceable Inconel 718 VV), 5.5.1 Eqs. (37)-(38) and discussion, Table 7, Ref. [97]",
+      "vacuum_vessel_material_text": "The replaceable vacuum vessel is made of corrosion-resistant Inconel 718.",
+      "vv_wall_thickness_text": "worst case: halo current confined only to the 1 cm inner vacuum vessel; best case: distributed over the inner vacuum vessel and the 3 cm thick outer vacuum vessel",
+      "disruption_assumptions": {
+        "scenario": "worst case unmitigated, asymmetric disruption, toroidal mode number n = 1",
+        "f_halo_percent": 40,
+        "f_halo_definition": "fraction of the plasma current directed poloidally as halo current",
+        "toroidal_peaking_factor": 2,
+        "toroidal_peaking_factor_definition": "ratio of the maximum halo current to the toroidal average"
+      },
+      "arc_parameters_table7": {
+        "R0_m": 3.3,
+        "a_m": 1.13,
+        "B0_T": 9.2,
+        "Ip_MA": 7.8
+      },
+      "inconel_718_yield_stress_at_1030K_MPa_approx": 940,
+      "inconel_718_yield_source": "Special Metals Corporation, Pub. No. SMC-045 (September 2007), as cited by Sorbom et al. Ref. [97]",
+      "factor_of_safety_definition": "ratio of the yield stress of the material to the peak stress expected during the disruption",
+      "pessimistic_case_text": "in the most pessimistic case, it seems unlikely that the vacuum vessel will survive"
+    },
+    "riemer_sayer1996_iter_vv": {
+      "citation": "B. W. Riemer, R. O. Sayer, Structural Analysis of the ITER Vacuum Vessel from Disruption Loading with Halo Asymmetry, Fusion Technology 30(3P2A) (1996) 1016-1020",
+      "doi": "10.13182/FST96-A11963070",
+      "open_access_version": "https://digital.library.unt.edu/ark:/67531/metadc671793/m2/1/high_res_d/273724.pdf",
+      "value_source_location": "OSTI/UNT full text: Table I (lateral loads 28 MN and 50 MN), Table III (Maximum Vessel Stress [MPa]), Section V text",
+      "lateral_load_from_1_minus_cos_distribution_MN": 28,
+      "jct_lateral_load_guideline_MN": 50,
+      "symmetric_vertical_load_requirement_MN": 150,
+      "table_III_max_vessel_stress_MPa": {
+        "ST28_symmetric_truss": {
+          "seg1": 63,
+          "seg6": 114,
+          "seg11": 178,
+          "seg16": 117
+        },
+        "DT28_double_wall_truss": {
+          "seg1": 109,
+          "seg6": 240,
+          "seg11": 231,
+          "seg16": 250
+        },
+        "SH28_asymmetric_hanging": {
+          "seg1": 63,
+          "seg6": 104,
+          "seg11": 157,
+          "seg16": 107
+        },
+        "SH50A_asymmetric_50MN": {
+          "seg1": 104,
+          "seg6": 179,
+          "seg11": 267,
+          "seg16": 186
+        },
+        "SH50B": {
+          "seg1": 62,
+          "seg6": 94,
+          "seg11": 85,
+          "seg16": 97
+        },
+        "SH50C": {
+          "seg1": 69,
+          "seg6": 94,
+          "seg11": 90,
+          "seg16": 97
+        }
+      },
+      "symmetric_ST28_static_peak_TSC_VDE_max_stress_MPa": 107,
+      "symmetric_dynamic_full_VDE_max_stress_MPa": 112,
+      "asymmetric_SH28_dynamic_estimated_stress_MPa": 141,
+      "dynamic_text": "in a static analysis of the ST28 model configuration with the peak TSC VDE load at 1.626 s, maximum vessel stress was 107 MPa; dynamic analysis of the full VDE simulation gave only slightly higher stress of 112 MPa. Dynamic analysis of the SH28 model gave an estimated vessel stress of 141 MPa."
+    },
+    "special_metals_smc045_inconel718": {
+      "citation": "Special Metals Corporation, INCONEL alloy 718 (UNS N07718), Publication Number SMC-045 (manufacturer technical bulletin; not peer-reviewed)",
+      "url": "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-718.pdf",
+      "value_source_location": "AMS 5662/5663 Bars, Forgings & Rings and AMS 5596 Sheet minimum requirements tables; Table 19 (high-temperature tensile properties)",
+      "ams_5662_5663_room_temperature_minimum": {
+        "tensile_ksi": [
+          185,
+          180
+        ],
+        "yield_0p2pct_ksi": 150,
+        "yield_0p2pct_MPa_converted": 1034.2
+      },
+      "ams_5662_5663_1200F_minimum": {
+        "yield_0p2pct_ksi": 125,
+        "yield_0p2pct_MPa_converted": 861.8
+      },
+      "ams_5596_sheet_room_temperature_minimum": {
+        "tensile_ksi": 180,
+        "yield_0p2pct_ksi": 150
+      },
+      "table19_typical_yield_0p2pct_ksi": {
+        "room": 163,
+        "1000F": 148,
+        "1200F": 140,
+        "1300F": 135,
+        "1400F": 116
+      },
+      "table19_typical_yield_0p2pct_MPa_converted": {
+        "1300F_977K": 930.8,
+        "1400F_1033K": 799.8
+      },
+      "table19_note": "Typical values for 4-in. hot-rolled round, 1950 F anneal + age. 1030 K = 1394 F lies between the 1300 F and 1400 F rows."
+    },
+    "brooks2023_compass_u": {
+      "citation": "A. Brooks, C. Rana, J. Hromadka, J. Prevratil, K. Patocka, J. Havlicek, R. Panek, Three-Dimensional Electromagnetic and Structural Analysis of Disruptions in the COMPASS Upgrade Vacuum Vessel, Fusion Sci. Technol. 79(8) (2023) 1092-1098",
+      "doi": "10.1080/15361055.2023.2215681",
+      "value_source_location": "Published abstract",
+      "finding_text": "The time transient EM solution provides loads to a full three-dimensional transient dynamic analysis of the vacuum vessel. The responses to large lateral halo loads are altered and mitigated by the mode responses of the vessel. Dynamic load factors are computed for specific locations in the vessel and supports.",
+      "notes": "Numeric dynamic load factors are in the paywalled full text and are not transcribed here."
+    },
+    "martinez2014_iter_vv": {
+      "citation": "J.-M. Martinez et al., Structural analysis of the ITER Vacuum Vessel regarding 2012 ITER Project-Level Loads, Fusion Eng. Des. 89 (2014) 1836-1842",
+      "doi": "10.1016/j.fusengdes.2014.02.066",
+      "value_source_location": "Published abstract (Academia.edu copy)",
+      "finding_text": "assesses the impact of these revised loads on the structural margins of the VV ... various load scenarios, including seismic, electromagnetic, and loss of coolant events ... as mandated by the French nuclear regulator"
+    },
+    "cocilovo_fresa2020": {
+      "citation": "V. Cocilovo, R. Fresa, Analysis of stress induced by plasma disruption on vacuum vessel through multi-physics modeling, Fusion Eng. Des. 157 (2020) 111684",
+      "doi": "10.1016/j.fusengdes.2020.111684",
+      "value_source_location": "Published abstract",
+      "finding_text": "coupled simulations ... two 2D axisymmetric models, everyone coupled with two corresponding 3D models ... Lorentz's forces are imposed as body loads on the mechanical structures, so a linear stress analysis can be carried out",
+      "scenario_text": "double null plasma VDE, lasting c.a. 100 ms, followed by a full 5.5 MA plasma current quench in about 40 ms"
+    }
+  },
+  "repository_values_under_audit": {
+    "inconel_718_tsai_wu_strengths_MPa": {
+      "X_T": 965,
+      "X_C": 1100,
+      "Y_T": 860,
+      "Y_C": 980,
+      "S_13": 550
+    },
+    "strengths_source_cited_in_repo": null,
+    "halo_current_peak_MA": 1.8,
+    "halo_current_source_cited_in_repo": "Hender et al. 2007 and Eidietis et al. 2015 are cited generally; no page/table ties 1.8 MA to an ARC-class device",
+    "nominal_stress_MPa": {
+      "sigma_1": -158.5,
+      "sigma_2": -110,
+      "tau_13": 180
+    },
+    "stress_derivation_in_repo": "none: stresses are hard-coded inputs, not computed from halo current, field, or pin geometry",
+    "resonant_DAF": 1.85,
+    "daf_model": "DAF(f) = 1 + 0.85*exp(-((f-120)/25)^2), a prescribed Gaussian; no modal analysis, mass, stiffness or damping is computed",
+    "hardcoded_outputs": [
+      "GCI_percent = 0.42 in every CSV row",
+      "T00_positivity = 'PASSED' in every CSV row"
+    ]
+  }
+}

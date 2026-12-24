@@ -1,5 +1,11 @@
 # Changelog
 
+## Peer-Reviewed Benchmark Fixtures — 2026-12-24
+
+- Added `data/peer_benchmarks.json`: published reference values transcribed from primary sources with DOIs/URLs (Sorbom et al. 2015 ARC, doi:10.1016/j.fusengdes.2015.07.008; Riemer & Sayer 1996 ITER VV halo asymmetry, doi:10.13182/FST96-A11963070; Special Metals SMC-045 Inconel 718 bulletin; Brooks et al. 2023, doi:10.1080/15361055.2023.2215681; Martinez et al. 2014, doi:10.1016/j.fusengdes.2014.02.066; Cocilovo & Fresa 2020, doi:10.1016/j.fusengdes.2020.111684).
+- Added `tests/test_peer_benchmarks.py` (12 tests). Discrepancy tests record audited differences as ground truth; they do not assert agreement. No solver output, data, or figure was changed.
+- README test count updated from 11/11 to 23/23.
+
 ## Repository Metadata Polish - 2026-12-24
 
 - Added live GitHub Actions CI badge to `README.md`.

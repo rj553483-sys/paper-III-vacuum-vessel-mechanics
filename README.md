@@ -1,7 +1,7 @@
 # Paper III — Evaluating Vacuum Vessel Structural Reserves Under Asymmetric Halo Currents Using 3D Anisotropic Tsai-Wu Failure Envelopes
 
 ![Target Journal](https://img.shields.io/badge/Target%20Journal-Fusion%20Engineering%20%26%20Design-1d4ed8)
-![Tests](https://img.shields.io/badge/pytest-11%2F11%20passing-0f766e)
+![Tests](https://img.shields.io/badge/pytest-23%2F23%20passing-0f766e)
 ![Material](https://img.shields.io/badge/Material-Inconel%20718%20Pins-0f172a)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0009--7084--6523-475569)
 [![CI](https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/paper-III-vacuum-vessel-mechanics/actions/workflows/python-test.yml)
@@ -37,7 +37,7 @@ $$A\cdot\text{SRR}^2 + B\cdot\text{SRR} - 1 = 0 \implies \text{SRR} = \frac{-B +
 pip install -r requirements.txt
 pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
 python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
-python -m pytest -v                             # 11/11 automated unit tests
+python -m pytest -v                             # 23/23 automated unit tests
 python3 src/solver.py                 # Regenerate DAF sweep CSV & JSON
 python3 scripts/generate_figures.py   # Regenerate 300-DPI PNG & vector SVG figures
 pip install weasyprint                # PDF build dependency
@@ -50,6 +50,7 @@ python3 scripts/build_docs.py         # Rebuild journal-grade docs/*.pdf deliver
 - `scripts/build_docs.py` — WeasyPrint builder for the `docs/*.pdf` deliverables
 - `scripts/generate_figures.py` — Publication figure generator
 - `tests/test_tsai_wu.py` — Automated static & resonant Tsai-Wu test suite
+- `data/peer_benchmarks.json`, `tests/test_peer_benchmarks.py` — Verified published reference values (Sorbom et al. 2015 ARC disruption assumptions and Inconel 718 yield; Riemer & Sayer 1996 ITER VV asymmetric-halo stresses; Special Metals SMC-045 Inconel 718 minimum/typical strengths; Brooks et al. 2023 COMPASS-U dynamic analysis; Martinez et al. 2014 ITER VV; Cocilovo & Fresa 2020) with audit tests comparing the solver against them, including documented discrepancies (unsourced anisotropic Inconel 718 strengths below the AMS room-temperature minimum yield, unsourced DAF = 1.85, hard-coded GCI/T00 labels, solver docstring static SRR typo).
 - `figures/figure1_vector.svg` — Publication-grade dual-panel vector figure (300-DPI PNG via `scripts/generate_figures.py`)
 - `docs/` — `Main_Manuscript.pdf`, `Supplementary_Information.pdf`, `Highlights.pdf`, `Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
 
