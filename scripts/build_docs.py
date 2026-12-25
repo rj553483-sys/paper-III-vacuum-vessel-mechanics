@@ -255,7 +255,7 @@ def highlights_html(title, journal, items):
 """
 
 # ==============================================================================
-# 3. PAPER III — VACUUM VESSEL MECHANICS (v3.0.0 REMEDIATED)
+# 3. PAPER III — VACUUM VESSEL MECHANICS (v3.0.1 REMEDIATED)
 # ==============================================================================
 r3 = REPO
 j3 = "Fusion Engineering and Design (Elsevier)"
@@ -290,11 +290,12 @@ p3_main = f"""
   <tbody>
     <tr><td>Nominal Static Pin</td><td>1.80</td><td>1.0000</td><td>&minus;270.1 / &minus;185.6 / 180.1</td><td>393.17</td><td>412.87</td><td><strong>2.3908</strong></td><td>PASSED (Yield &amp; S<sub>m</sub>)</td></tr>
     <tr><td>Nominal Static 4 cm Wall</td><td>1.80</td><td>1.0000</td><td>&minus;104.2 / &minus;68.8 / 9.9</td><td>93.38</td><td>105.61</td><td><strong>10.066</strong></td><td>PASSED</td></tr>
-    <tr><td><strong>Nominal Peak Transient Pin (95 Hz)</strong></td><td><strong>1.80</strong></td><td><strong>1.6469</strong></td><td><strong>&minus;444.9 / &minus;305.7 / 296.6</strong></td><td><strong>647.52</strong></td><td><strong>679.95</strong></td><td><strong>1.4517</strong></td><td><strong>PASSED Yield (Level D); S<sub>m</sub> = 0.922</strong></td></tr>
+    <tr><td><strong>Nominal Peak Transient Pin (95 Hz)</strong></td><td><strong>1.80</strong></td><td><strong>1.6469</strong></td><td><strong>&minus;444.9 / &minus;305.7 / 296.6</strong></td><td><strong>647.52</strong></td><td><strong>679.95</strong></td><td><strong>1.4517</strong></td><td><strong>PASSED Level D Yield (FoS 1.45); Exceeds Level A/B S<sub>m</sub> (S<sub>m</sub>/S<sub>int</sub> = 0.922)</strong></td></tr>
     <tr><td>ARC Worst-Case Pin (f<sub>halo</sub>=40%)</td><td>3.12</td><td>1.6469</td><td>&minus;771.1 / &minus;529.9 / 514.1</td><td>1122.36</td><td>1178.58</td><td><strong>0.8375</strong></td><td>FAILS 1030 K Yield [3]</td></tr>
     <tr><td>ARC Worst-Case 1 cm Inner Wall</td><td>3.12</td><td>1.6469</td><td>&minus;1190.1 / &minus;785.6 / 56.5</td><td>1052.74</td><td>1192.81</td><td><strong>0.8929</strong></td><td>FAILS 1030 K Yield [3]</td></tr>
   </tbody>
 </table>
+<p style="font-size:8.2pt;color:#374151;margin-top:-6px;"><strong>Sign Convention &amp; Screening Scope:</strong> Negative &sigma;<sub>1</sub>, &sigma;<sub>2</sub> denote compressive membrane/bending stresses; &tau;<sub>13</sub> denotes positive shear stress magnitude. All results come from a 2D thin-shell + SDOF transient <em>screening</em> model (illustrative/screening scope; not a 3D coupled eddy-current/structural FEM qualification).</p>
 
 <div class="fig-box">
   {img_tag(r3, "figure1_300dpi.png")}
